@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Lulin Liu</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Lulin Liu is a computer science student at the University of Minnesota, Twin Cities, working on computer vision, world models, embodied AI, and 3D scene understanding.">
+    <meta name="keywords" content="Lulin Liu,Computer Vision,World Models,Embodied AI,3D Gaussian Splatting,Natural Language Processing">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" integrity="sha384-WskhaSGFgHYWDcbwN70/dfYBj47jz9qbsMId/iRN3ewGhXQFZCSftd1LZCfmhktB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Titillium+Web:400,600,400italic,600italic,300,300italic" rel="stylesheet" type="text/css">
+    <link rel="shortcut icon" href="static/img/favicon.ico">
+
+    <!--[if lt IE 9]>
+      <script src="http://cdn.bootcss.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+      <script src="http://cdn.bootcss.com/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <style type="text/css">
+:root {
+    --background-color: #ffffff;
+    --highlight-color: #f09228;
+    --main-color: #111111;
+    --link-color: #1772d0;
+    --link-color-hover: #f09228;
+    --secondary-link-color: #1772d0;
+    --secondary-link-border-color: #dddddd;
+    --secondary-content-background-color: #ffffff;
+    --link-button-background-color: #ffffff;
+}
+
+body{
+    margin:0;
+    padding:0;
+    font-family:'Titillium Web', Verdana, Helvetica, sans-serif;
+    font-size:16px;
+    font-weight:400;
+    color:#222222;
+    background:
+        linear-gradient(180deg, #f6efff 0%, #faf6ff 34%, #ffffff 88%);
+    background-attachment:fixed;
+}
+a{color:var(--link-color);text-decoration:none}
+a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
+#background{position:fixed;top:0;overflow:hidden;height:0}
+#wave-canvas{display:block;position:relative;top:0;left:5%;width:55%;min-width:850px;height:150px;border:0}
+#main{
+    margin:0 auto 30px;
+    padding:45px 30px 15px;
+    width:100%;
+    min-width:240px;
+    text-align:center;
+    background:transparent;
+}
+.highlight{color:var(--highlight-color);font-weight:600}
+.highlight:hover{color:var(--highlight-color);font-weight:600}
+
+.profile-pendant {display:none;bottom:-15px;right:-200px;position:absolute}
+@media (min-width: 768px) { .profile-pendant {display:block} }
+@media (max-width: 767px) { .profile-pendant {display:none} }
+
+.main-content{padding:0;text-align:center;cursor:default;text-align:center;}
+@media (min-width: 768px) {.main-content{width:66%;min-width:668px;margin:auto;}}
+@media (min-width: 1200px) {.main-content{width:66%;max-width:1080px;margin:auto;}}
+
+/* Avatar, Name, etc. */
+#main-content-container{
+    margin:0 auto;
+    padding:15px 0 0;
+    max-width:1080px;
+    border:none;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+}
+@media (min-width: 768px) { #main-content-container{padding:15px 0 0;} }
+#main-content-container .col-avatar{text-align:center;min-width:220px;}
+@media (min-width: 768px) { #main-content-container .col-avatar{text-align:center} }
+#main-content-container .col-avatar .avatar{
+    z-index:100;
+    width:200px;
+    height:200px;
+    display:block;
+    margin:0 auto;
+    border-radius:15px;
+    box-shadow:none;
+    border:none;
+    opacity:1;
+    object-fit:cover;
+    object-position:center;
+}
+#main-content-container .col-avatar .contact{
+    margin-top:12px;
+    font-size:15px;
+    line-height:1.6;
+    color:#333333;
+}
+#main-content-container .col-avatar .contact a{
+    color:var(--link-color);
+}
+#main-content-container .col-avatar .contact a:hover{
+    color:var(--link-color-hover);
+}
+#main-content-container .col-avatar .contact .icon-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+}
+#main-content-container .col-avatar .contact .icon-link i{
+    width:16px;
+    text-align:center;
+}
+
+#main-content-container .col-info{height:100%;align-items:center;}
+#main-info-container{padding-top:15px}
+#main-info-container .col-name{text-align:center;margin-top:30px}
+@media (min-width: 768px) { #main-info-container .col-name{text-align:left;margin-top:0;} }
+#main-info-container .col-name .text{
+    text-align:left;
+    margin-bottom:0.7rem;
+    padding:0;
+    border-radius:0;
+    background:transparent;
+    border:none;
+    box-shadow:none;
+}
+#main-info-container .col-name .name{
+    color:#000000;
+    font-size:2.4em;
+    line-height:1.05;
+    letter-spacing:0;
+    margin-bottom:0.6rem;
+    font-family:'Titillium Web', Verdana, Helvetica, sans-serif;
+    font-weight:400;
+}
+#main-info-container .col-name .name span{
+    color:#000000;
+}
+#main-info-container .col-name .email{
+    color:#333333;
+    font-size:16px;
+    letter-spacing:0;
+    text-transform:none;
+    margin-bottom:0.8rem;
+}
+#main-info-container .col-name .email a{
+    font-weight:400;
+}
+#main-info-container .col-link{text-align:center;margin:-5px 0 -25px;}
+#main-info-container .col-link ul {margin:0px auto auto;padding:0;list-style:none;text-align:center}
+#main-info-container .col-link li {display:inline-block;margin:auto;padding:0 10px;color:#ccc;line-height:10px}
+#main-info-container .col-link li a{width:45px;height:45px;color:#ccc;padding:0;font-size:45px;line-height:45px}
+#main-info-container .col-link li a:focus,
+#main-info-container .col-link li a:hover{text-decoration:none;cursor:hand}
+#main-info-container .col-link li a.border{border:1px solid #ccc;border-radius:100%;}
+#main-info-container .col-link li a.padding{padding:0px 0px;font-size:22px}
+
+/* Other */
+.content-container{width:100%;padding:0 30px}
+.main-news-container{
+    margin:auto;
+    padding:0;
+    max-width:1080px;
+    text-align:left;
+    font-size:1rem;
+    line-height:1.4;
+    border:none;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+}
+@media (min-width: 1200px) { .main-news-container{padding:0;} }
+.main-news-container .subtitle{
+    margin-top:0px;
+    margin-bottom:0.5rem;
+    color:#000000;
+    font-size:22px;
+    letter-spacing:0;
+    font-family:'Titillium Web', Verdana, Helvetica, sans-serif;
+    font-weight:600;
+}
+.main-news-container .news-list{margin-bottom:0rem}
+.main-news-container .news-list{
+    padding-left:20px;
+    list-style:disc;
+}
+.main-news-container .news-list li{
+    margin:0 0 12px;
+    padding:0;
+    border-radius:0;
+    background:transparent;
+    border:none;
+    box-shadow:none;
+}
+
+#news-more{margin-top:0rem}
+#news-more-button{
+    display:inline-block;
+    margin-left:0;
+    margin-top:0.5rem;
+    padding:0;
+    border-radius:0;
+    background:transparent;
+    border:none;
+    box-shadow:none;
+}
+#pub-container{
+    margin:36px auto 0;
+    padding:0;
+    max-width:1080px;
+    text-align:left;
+    border:none;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+}
+#pub-container .subtitle{
+    color:#000000;
+    font-size:22px;
+    font-family:'Titillium Web', Verdana, Helvetica, sans-serif;
+    font-weight:600;
+}
+#pub-container .subtitle a {font-size:18px; color: var(--secondary-link-color); font-weight:400}
+#pub-container .subtitle a.activated {color:#333333; font-weight:600}
+#pub-container .subtitle a.activated:focus,
+#pub-container .subtitle a.activated:hover {text-decoration:none;cursor:initial}
+
+#pub-container .subtitle-aux {
+    font-size:1rem;
+    padding:0;
+    border-radius:0;
+    background:transparent;
+    border:none;
+    box-shadow:none;
+}
+#pub-container .subtitle-aux a.activated {color:#333333}
+#pub-container .subtitle-aux a.activated:focus,
+#pub-container .subtitle-aux a.activated:hover {text-decoration:none;cursor:initial}
+#pub-container .subtitle-aux .note{margin-left:1em;color:#999999;text-decoration:none;font-size:14px}
+
+#pub-card-container>h5{margin-bottom:5px 0}
+#pub-card-container .pub-card{
+    width:100%;
+    padding:12px 0 16px;
+    margin-bottom:18px;
+    font-size:1rem;
+    border-radius:0;
+    border:none;
+    background:transparent;
+    box-shadow:none;
+    transition:none;
+}
+#pub-card-container .pub-card:hover{
+    transform:none;
+    box-shadow:none;
+}
+#pub-card-container .pub-card .col-l{text-align:center;padding-top:10px}
+#pub-card-container .pub-card .col-r{padding-top:10px}
+@media (min-width: 768px) {
+  #pub-card-container .pub-card .col-l{flex:0 0 30%;max-width:30%}
+  #pub-card-container .pub-card .col-r{flex:0 0 70%;max-width:70%}
+}
+#pub-card-container .pub-card img{
+    width:100%;
+    margin:0 auto;
+    display:block;
+    border:1px solid #dddddd;
+    border-radius:15px;
+}
+#pub-card-container .pub-card .pub-card-placeholder{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:120px;
+    width:100%;
+    padding:1rem;
+    border:1px solid #dddddd;
+    border-radius:15px;
+    background:#f8f8f8;
+    color:#444444;
+    font-weight:600;
+    line-height:1.4;
+    text-align:center;
+    font-family:'Titillium Web', Verdana, Helvetica, sans-serif;
+    letter-spacing:0;
+}
+#pub-card-container .pub-card-body{width:100%;background:transparent;padding-left:0px}
+#pub-card-container .pub-card .title{
+    font-weight:600;
+    font-size:17px;
+    margin-bottom:4px;
+    line-height:1.35;
+    font-family:'Titillium Web', Verdana, Helvetica, sans-serif;
+}
+#pub-card-container .pub-card .authors{font-weight:400;color:#666666;margin-bottom:4px;line-height:1.4}
+#pub-card-container .pub-card .authors a{color:#666666}
+#pub-card-container .pub-card .authors u{color:#333333;font-weight:600;text-decoration:none}
+#pub-card-container .pub-card .conference{color:#333333;font-weight:600}
+#pub-card-container .pub-card .note{display:block;color:#999999;text-decoration:none;font-size:14px}
+#pub-card-container .pub-card .info{margin-bottom:0;}
+#pub-card-container .row{margin:0}
+#pub-card-container .col-l,
+#pub-card-container .col-r{vertical-align:top;display:inline-block;margin:0;padding-left:0px}
+
+.gallery-container{
+    margin:36px auto 0;
+    padding:0;
+    max-width:1080px;
+    text-align:center;
+}
+.gallery-container .section-title{
+    margin:0 0 0.3rem;
+    color:#000000;
+    font-size:22px;
+    font-family:'Titillium Web', Verdana, Helvetica, sans-serif;
+    font-weight:600;
+    text-align:left;
+}
+.gallery-container .subtitle{
+    margin:0 0 1rem;
+    color:#666666;
+    font-size:1rem;
+    font-weight:400;
+}
+.photo-grid{
+    display:grid;
+    grid-auto-flow:column;
+    grid-auto-columns:calc((100% - 12px) / 2);
+    gap:12px;
+    width:min(100%, 720px);
+    margin:0 auto;
+    overflow-x:auto;
+    padding:2px 0 10px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+}
+.photo-grid img{
+    display:block;
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:6px;
+    scroll-snap-align:center;
+}
+.photo-grid::-webkit-scrollbar{
+    height:8px;
+}
+.photo-grid::-webkit-scrollbar-track{
+    background:#f3f3f3;
+    border-radius:999px;
+}
+.photo-grid::-webkit-scrollbar-thumb{
+    background:#d2d2d2;
+    border-radius:999px;
+}
+
+#footer{padding:0 0 1.5em;margin-top:2rem;min-width:240px;background:transparent;font-size:14px;line-height:12px;text-align:left}
+#footer .container{max-width:540px;padding:0 45px;position:relative}
+#footer .row{align-items:center}
+#footer .comic{padding-right:15px;padding-top:15px;}
+#footer .copyright{flex-grow:1;margin:25px auto 5px;text-align:center;display:block;font-size:1rem;line-height:1.4;color:var(--main-color)}
+#footer .stat{width:60px;height:60px;overflow:hidden;margin:0 auto 5px;padding 0;}
+@media (min-width: 420px){ #footer .stat{display:block;width:60px;height:60px;overflow:hidden;margin:5px auto -25px;padding-right:15px;} }
+#footer a{color:#666666}
+#footer a:hover{color:#333333}
+
+.bold{font-weight:600}
+.hide{display:none}
+@media (max-width: 767px) {
+    #main{
+        padding:28px 16px 10px;
+    }
+    .content-container{
+        padding:0 12px;
+    }
+    #main-content-container,
+    .main-news-container,
+    #pub-container{
+        padding:0;
+        border-radius:0;
+    }
+    .gallery-container{
+        padding:0;
+    }
+    .photo-grid{
+        grid-auto-columns:calc((100% - 10px) / 2);
+        gap:10px;
+        width:100%;
+    }
+    .photo-grid img{
+        height:120px;
+    }
+    #main-info-container .col-name .name{
+        font-size:2.1em;
+    }
+    #main-info-container .col-name .email span{
+        display:block;
+        margin:0 0 0.4rem 0;
+    }
+}
+    </style>
+</head>
+
+<body>
+<div id="main">
+    <div class="main-content">
+        <div id="main-content-container" class="container">
+            <div class="row">
+                <div class="col-sm-12 col-md-3 col-avatar">
+                    <img class="avatar" src="imgs/avatar.png" alt="Lulin Liu portrait" />
+                    <p class="contact">
+                        <a href="mailto:liu02721@umn.edu">liu02721@umn.edu</a><br />
+                        <a class="icon-link" href="https://scholar.google.com/citations?user=aYGjx3oAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><i class="fa fa-graduation-cap" aria-hidden="true"></i><span>Google Scholar</span></a>
+                    </p>
+                </div>
+                <div class="col-sm-12 col-md-8">
+                    <div id="main-info-container">
+                        <div class="col-name">
+                            <h1 class="name"><span>Lulin Liu</span></h1>
+                            <p class="text">Currently, I am a research assistant in the <a href="https://phai-lab.github.io/index.html">PHAI Lab</a>, advised by <a href="https://zhiwenfan.github.io/">Dr. Fan</a>. Previously, I received my B.S. in Computer Science from the University of Minnesota, Twin Cities, and spent two years studying at China University of Geosciences, Wuhan. I am broadly interested in embodied AI, world models, and 3D scene understanding.</p>
+                            <p class="text">My long-term goal is to build intelligent systems that can continuously perceive, understand, and interact with the physical world. My current research focuses on embodied AI, world models, and 3D scene understanding.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="content-container">
+        <div class="main-news-container">
+            <h5 class="subtitle">Highlights</h5>
+            <ul class="news-list">
+                <li><span class="bold">[02/2026]</span> 🎉 EgoTL was accepted to CVPR 2026 as a Findings paper. See you in Denver ⛰️, though sadly not for skiing this time 🎿</li>
+                <li><span class="bold">[12/2025]</span> 🎓 Received my B.S. in Computer Science from the University of Minnesota, Twin Cities.</li>
+                <li><span class="bold">[08/2025]</span> 🧑‍🏫 Served as a Teaching Assistant for CSCI 4541: Natural Language Processing at the University of Minnesota.</li>
+                <li><span class="bold">[09/2023]</span> 📍 Began my B.S. studies in Computer Science at the University of Minnesota, Twin Cities. Honestly, I came for the snow ❄️☃️</li>
+                <li><span class="bold">[06/2023]</span> 🎓 Completed two years of undergraduate study in Computer Science at China University of Geosciences, Wuhan.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="content-container">
+        <div id="pub-container">
+            <h5 class="subtitle">Publications
+            (
+                <a id="publication-by-selected" href="javascript:;" onClick="publicationBySelected();">show selected</a> /
+                <a id="publication-by-date" href="javascript:;" onClick="publicationByDate();">show all by date</a> /
+                <a id="publication-by-topic" href="javascript:;" onClick="publicationByTopic();">show all by topic</a>
+            )
+            </h5>
+            <p class="subtitle-aux"><span class="bold">Topics:</span>
+                <a href="#topic-egocentric-embodied" onClick="return publicationByTopicSpecific(this)" data-topic="egocentric-embodied">Egocentric and Embodied AI</a> /
+                <span class="note">(*: indicates equal contribution; review status follows the CV.)</span>
+            </p>
+            <div id="pub-card-container" class="activated hide">
+                <div class="pub-card mb-3" data-topic="egocentric-embodied" data-year="2026" data-selected="true">
+                    <div class="row">
+                        <div class="col-l col-xs-12 col-lg-3">
+                            <img src="imgs/egotl-cover.jpg" alt="EgoTL demo cover" />
+                        </div>
+                        <div class="col-r col-xs-12 col-lg-9">
+                            <div class="pub-card-body">
+                                <h5 class="title">EgoTL: Egocentric Think-Aloud Chains for Long-Horizon Tasks</h5>
+                                <h6 class="authors"><u>Lulin Liu*</u>, Dayou Li*, Yiqing Liang, Sicong Jiang, Hitesh Vijay, Hezhen Hu, Xuhai Xu, Zirui Liu, Srinivas Shakkottai, Manling Li, Zhiwen Fan<sup>&dagger;</sup></h6>
+                                <p class="info"><span class="conference">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Findings, 2026</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hidden for now: keep only EgoTL visible.
+                <div class="pub-card" data-topic="world-models" data-year="2026" data-selected="true">
+                    <div class="row">
+                        <div class="col-l col-xs-12 col-lg-3">
+                            <div class="pub-card-placeholder">ECCV<br />2026</div>
+                        </div>
+                        <div class="col-r col-xs-12 col-lg-9">
+                            <div class="pub-card-body">
+                                <h5 class="title">A Physics-Grounded Benchmark for Multi-Agent Dynamics in World Models</h5>
+                                <h6 class="authors">Nuo Chen*, <u>Lulin Liu*</u>, Zihao Li, Ziyao Zeng, Zihao Zhu, Wenyan Cong, Junyuan Hong, Yunhao Yang, Zhengzhong Tu, Yan Wang, Boris Ivanovic, Marco Pavone, Zhangyang Wang, Yang Zhou, Zhiwen Fan</h6>
+                                <p class="info"><span class="conference">ECCV, under review, 2026</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pub-card" data-topic="egocentric-embodied world-models" data-year="2026" data-selected="true">
+                    <div class="row">
+                        <div class="col-l col-xs-12 col-lg-3">
+                            <div class="pub-card-placeholder">ECCV<br />2026</div>
+                        </div>
+                        <div class="col-r col-xs-12 col-lg-9">
+                            <div class="pub-card-body">
+                                <h5 class="title">Egocentric World Model for Photorealistic Hand Object Interaction Synthesis</h5>
+                                <h6 class="authors">Dayou Li*, <u>Lulin Liu*</u>, Bangya Liu, Shijie Zhou, Jiu Feng, Ziqi Lu, Minghui Zheng, Chenyu You, Zhiwen Fan</h6>
+                                <p class="info"><span class="conference">ECCV, under review, 2026</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pub-card" data-topic="3d-vision" data-year="2026" data-selected="true">
+                    <div class="row">
+                        <div class="col-l col-xs-12 col-lg-3">
+                            <div class="pub-card-placeholder">ECCV<br />2026</div>
+                        </div>
+                        <div class="col-r col-xs-12 col-lg-9">
+                            <div class="pub-card-body">
+                                <h5 class="title">Anatomically Compositional Latent Diffusion for Controllable 3D Brain MRI Generation</h5>
+                                <h6 class="authors">Huiwen Han*, <u>Lulin Liu*</u>, Bangya Liu, Yuanhao Cai, Nuo Chen, Jade Wang, Ziqian Xie, Chenyu You, Shuiwang Ji, Degui Zhi, Zhiwen Fan</h6>
+                                <p class="info"><span class="conference">ECCV, under review, 2026</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pub-card" data-topic="3d-vision" data-year="2026" data-selected="false">
+                    <div class="row">
+                        <div class="col-l col-xs-12 col-lg-3">
+                            <div class="pub-card-placeholder">IROS<br />2026</div>
+                        </div>
+                        <div class="col-r col-xs-12 col-lg-9">
+                            <div class="pub-card-body">
+                                <h5 class="title">EndoMD-SLAM: Endoscopic Gaussian Splatting SLAM under Optical Degradation with Memory and Static-Transient Decomposition</h5>
+                                <h6 class="authors">Nuo Chen, Kangqi Ni, <u>Lulin Liu</u>, Joga Ivatury, Ying Ding, Farshid Alambeigi, Tianlong Chen, Zhiwen Fan</h6>
+                                <p class="info"><span class="conference">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), under review, 2026</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pub-card" data-topic="egocentric-embodied" data-year="2026" data-selected="false">
+                    <div class="row">
+                        <div class="col-l col-xs-12 col-lg-3">
+                            <div class="pub-card-placeholder">IROS<br />2026</div>
+                        </div>
+                        <div class="col-r col-xs-12 col-lg-9">
+                            <div class="pub-card-body">
+                                <h5 class="title">Learning Actionable Manipulation Recovery via Counterfactual Failure Synthesis</h5>
+                                <h6 class="authors">Dayou Li, Jiuzhou Lei, Hao Wang, <u>Lulin Liu</u>, Yunhao Yang, Zihan Wang, Bangya Liu, Minghui Zheng, Zhiwen Fan</h6>
+                                <p class="info"><span class="conference">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), under review, 2026</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="content-container">
+        <div class="main-news-container">
+            <h5 class="subtitle">Service</h5>
+            <ul class="news-list">
+                <li>Reviewer: IROS 2026</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="content-container">
+        <div class="gallery-container">
+            <h5 class="section-title">Lifestyle</h5>
+            <p class="subtitle">Denver in 2025</p>
+            <div class="photo-grid">
+                <img src="imgs/denver-2025-1.png" alt="Denver 2025 photo 1" />
+                <img src="imgs/denver-2025-2.jpg" alt="Denver 2025 photo 2" />
+                <img src="imgs/denver-2025-3.png" alt="Denver 2025 photo 3" />
+                <img src="imgs/denver-2025-4.jpg" alt="Denver 2025 photo 4" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="footer">
+    <div class="container">
+        <div class="row">
+            <div class="copyright">
+                &copy; 2026 Lulin Liu<br />
+                Computer Science, University of Minnesota, Twin Cities
+            </div>
+            <div class="stat"></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.1.1.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.0/js/tether.min.js"
+        integrity="sha384-DztdAPBWPRXSA/3eYEEUWrWCy7G5KFbe8fFjk5JAIxUYHKkDx6Qin1DkWx51bBrb" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js"
+        integrity="sha384-vBWWzlZJ8ea9aCX4pEW3rVHjgjt7zpkNpZk+02D9phzyeVkE+jo0ieGizqPLForn" crossorigin="anonymous"></script>
+<script type="text/javascript" src="static/js/jquery.color.min.js"></script>
+<script type="text/javascript">
+$.fn.isInViewport = function() {
+    var elementTop = $(this).offset().top;
+    var elementBottom = elementTop + $(this).outerHeight();
+    var viewportTop = $(window).scrollTop();
+    var viewportBottom = viewportTop + $(window).height();
+    return elementBottom > viewportTop && elementTop < viewportBottom;
+};
+
+var allPublications = null;
+var allTopics = [];
+
+function playAllVideos() {
+  $("#pub-container video").each(function() {
+    this.play();
+  });
+}
+
+function publicationBySelected() {
+    var a = $("#publication-by-selected");
+    if (a.hasClass("activated")) {
+        return;
+    }
+
+    $("#pub-container .subtitle a").removeClass("activated");
+    $("#pub-container .subtitle-aux a").removeClass("activated");
+    a.addClass("activated");
+
+    $("#pub-card-container").html("");
+    for (var pubId = 0; pubId < allPublications.length; pubId++) {
+        var pub = $(allPublications[pubId]);
+        if (pub.data("selected") == true) {
+            $("#pub-card-container").append(pub);
+        }
+    }
+    playAllVideos();
+}
+
+function publicationByDate() {
+    var a = $("#publication-by-date");
+    if (a.hasClass("activated")) {
+        return;
+    }
+
+    $("#pub-container .subtitle a").removeClass("activated");
+    $("#pub-container .subtitle-aux a").removeClass("activated");
+    a.addClass("activated");
+
+    $("#pub-card-container").html("");
+    for (var pubId = 0; pubId < allPublications.length; pubId++) {
+        if (pubId == 0 || $(allPublications[pubId - 1]).data("year") != $(allPublications[pubId]).data("year")) {
+            var year = $(allPublications[pubId]).data("year");
+            $("#pub-card-container").append($("<h5 id='year-" + year.toString() + "'>" + year.toString() + "</h5>"));
+        }
+        $("#pub-card-container").append(allPublications[pubId]);
+    }
+    playAllVideos();
+}
+
+function publicationByTopicInner() {
+    var a = $("#publication-by-topic");
+    if (a.hasClass("activated")) {
+        return;
+    }
+    $("#pub-container .subtitle a").removeClass("activated");
+    a.addClass("activated");
+
+    $("#pub-card-container").html("");
+    for (var topicId in allTopics) {
+        var topic = allTopics[topicId].name;
+        var topicTitle = allTopics[topicId].title;
+        $("#pub-card-container").append($("<h5 id='topic-" + topic + "'>" + topicTitle + "</h5>"));
+        for (var pubId = 0; pubId < allPublications.length; pubId++) {
+            var pub = $(allPublications[pubId]);
+            if (pub.data("topic").indexOf(topic) != -1) {
+                $("#pub-card-container").append(pub);
+            }
+        }
+    }
+}
+
+function publicationByTopicSpecificInner(a) {
+    if ($(a).hasClass("activated")) {
+        return false;
+    }
+
+    $("#pub-container .subtitle-aux a").removeClass("activated");
+    $(a).addClass("activated");
+}
+
+function publicationByTopic() {
+    publicationByTopicInner();
+    publicationByTopicSpecificInner($("#pub-container .subtitle-aux a:first"));
+    playAllVideos();
+    return true;
+}
+
+function publicationByTopicSpecific(a) {
+    publicationByTopicInner();
+    publicationByTopicSpecificInner(a);
+
+    var hash = a.hash;
+    $(hash).prop("id", hash.substr(1) + "-noscroll");
+    window.location.hash = hash;
+    $(hash + "-noscroll").prop("id", hash.substr(1));
+
+    if (!$(hash).isInViewport()) {
+        $("html, body").animate({
+            scrollTop: $(hash).offset().top
+        }, 1000);
+    }
+
+    playAllVideos();
+    return false;
+}
+
+function toggleNews() {
+    $("#news-more").slideToggle();
+    var e = $("#news-more-button");
+    if (e.data("expanded")) {
+        e.html("Click to hide details ...");
+        e.data("expanded", false);
+    } else {
+        e.html("Click to show more details ...");
+        e.data("expanded", true);
+    }
+}
+
+$(function() {
+    allPublications = $("#pub-card-container .pub-card");
+    var allTopicsLink = $("#pub-container .subtitle-aux a");
+    allTopics = [];
+    for (var topicId = 0; topicId < allTopicsLink.length; topicId++) {
+        allTopics.push({name: $(allTopicsLink[topicId]).data("topic"), title: $(allTopicsLink[topicId]).html()});
+    }
+
+    $("#publication-by-topic").click();
+    $("#pub-card-container").removeClass("hide");
+});
+</script>
+</body>
+</html>
