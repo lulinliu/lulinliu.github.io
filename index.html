@@ -410,17 +410,18 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
 
 #footer{padding:0 0 1.5em;margin-top:2rem;min-width:240px;background:transparent;font-size:14px;line-height:12px;text-align:left}
 #footer .container{max-width:540px;padding:0 45px;position:relative}
-#footer .row{align-items:center}
-#footer .comic{padding-right:15px;padding-top:15px;}
-#footer .copyright{flex-grow:1;margin:25px auto 5px;text-align:center;display:block;font-size:1rem;line-height:1.4;color:var(--main-color)}
-#footer .stat{width:60px;height:60px;overflow:hidden;margin:0 auto 5px;padding 0;}
-@media (min-width: 420px){ #footer .stat{display:block;width:60px;height:60px;overflow:hidden;margin:5px auto -25px;padding-right:15px;} }
 #footer .visitor-map{
-    margin:1rem auto 0;
+    display:flex;
+    justify-content:center;
+    margin:0 auto;
     text-align:center;
+    overflow:hidden;
+    height:180px;
 }
-#footer .visitor-map script{
-    max-width:100%;
+#footer .visitor-map-inner{
+    display:inline-block;
+    transform:scale(0.5);
+    transform-origin:top center;
 }
 #footer a{color:#666666}
 #footer a:hover{color:#333333}
@@ -636,15 +637,10 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
 
 <div id="footer">
     <div class="container">
-        <div class="row">
-            <div class="copyright">
-                &copy; 2026 Lulin Liu<br />
-                Computer Science, University of Minnesota, Twin Cities
-            </div>
-            <div class="stat"></div>
-        </div>
         <div class="visitor-map" aria-label="Visitor map">
-            <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=pHSHl-22KBE4reXqjT9KNkMDvvB2XMNmSEYDx2wgUg4&cl=ffffff&w=a"></script>
+            <div class="visitor-map-inner">
+                <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=pHSHl-22KBE4reXqjT9KNkMDvvB2XMNmSEYDx2wgUg4&cl=ffffff&w=a"></script>
+            </div>
         </div>
     </div>
 </div>
