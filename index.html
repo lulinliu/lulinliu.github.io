@@ -290,6 +290,9 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
     font-family:'Titillium Web', Verdana, Helvetica, sans-serif;
     font-weight:600;
 }
+#pub-container .subtitle .pub-controls{
+    display:none;
+}
 #pub-container .subtitle a {font-size:18px; color: var(--secondary-link-color); font-weight:400}
 #pub-container .subtitle a.activated {color:#333333; font-weight:600}
 #pub-container .subtitle a.activated:focus,
@@ -302,6 +305,7 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
     background:transparent;
     border:none;
     box-shadow:none;
+    display:none;
 }
 #pub-container .subtitle-aux a.activated {color:#333333}
 #pub-container .subtitle-aux a.activated:focus,
@@ -558,11 +562,11 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
     <div class="content-container">
         <div id="pub-container">
             <h5 class="subtitle">Publications
-            (
+            <span class="pub-controls">(
                 <a id="publication-by-selected" href="javascript:;" onClick="publicationBySelected();">show selected</a> /
                 <a id="publication-by-date" href="javascript:;" onClick="publicationByDate();">show all by date</a> /
                 <a id="publication-by-topic" href="javascript:;" onClick="publicationByTopic();">show all by topic</a>
-            )
+            )</span>
             </h5>
             <p class="subtitle-aux"><span class="bold">Topics:</span>
                 <a href="#topic-egocentric-embodied" onClick="return publicationByTopicSpecific(this)" data-topic="egocentric-embodied">Egocentric and Embodied AI</a> /
@@ -572,9 +576,9 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
                 <div class="pub-card mb-3" data-topic="egocentric-embodied" data-year="2026" data-selected="true">
                     <div class="row">
                         <div class="col-l col-xs-12 col-lg-3">
-                            <video class="pub-hover-video" muted loop playsinline preload="metadata" poster="imgs/egotl-cover.jpg" aria-label="EgoTL demo preview">
-                                <source src="EgoTL-web.mp4" type="video/mp4" />
-                                <source src="EgoTL.mp4" type='video/mp4; codecs="hvc1"' />
+                            <video class="pub-hover-video" muted loop playsinline preload="metadata" poster="imgs/publications/egotl-cover.jpg" aria-label="EgoTL demo preview">
+                                <source src="videos/EgoTL-web.mp4" type="video/mp4" />
+                                <source src="videos/EgoTL.mp4" type='video/mp4; codecs="hvc1"' />
                             </video>
                         </div>
                         <div class="col-r col-xs-12 col-lg-9">
@@ -590,13 +594,14 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
                     <div class="row">
                         <div class="col-l col-xs-12 col-lg-3">
                             <video class="pub-hover-video" muted loop playsinline preload="metadata" aria-label="Egocentric World Model demo preview">
-                                <source src="egohoi_promo_draft_v28.mp4" type="video/mp4" />
+                                <source src="videos/egohoi_promo_draft_v28.mp4" type="video/mp4" />
                             </video>
                         </div>
                         <div class="col-r col-xs-12 col-lg-9">
                             <div class="pub-card-body">
                                 <h5 class="title">Egocentric World Model for Photorealistic Hand Object Interaction Synthesis</h5>
                                 <h6 class="authors">Dayou Li*, <u>Lulin Liu*</u>, Bangya Liu, Shijie Zhou, Jiu Feng, Ziqi Lu, Minghui Zheng, Chenyu You, Zhiwen Fan<sup>&dagger;</sup></h6>
+                                <p class="info"><span class="conference">Under Review 2026</span></p>
                                 <p class="info pub-links">
                                     <a class="pub-link-button" href="https://arxiv.org/pdf/2603.13615v1" target="_blank" rel="noopener">arXiv</a>
                                     <a class="pub-link-button" href="https://egohoi.github.io/" target="_blank" rel="noopener">Project Page</a>
@@ -608,13 +613,43 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
                 <div class="pub-card" data-topic="egocentric-embodied world-models" data-year="2026" data-selected="true">
                     <div class="row">
                         <div class="col-l col-xs-12 col-lg-3">
-                            <img src="CrashTwin.png" alt="CrashTwin cover" />
+                            <img src="imgs/publications/CrashTwin.png" alt="CrashTwin cover" />
                         </div>
                         <div class="col-r col-xs-12 col-lg-9">
                             <div class="pub-card-body">
                                 <h5 class="title">A Physics-Grounded Benchmark for Multi-Agent Dynamics in World Models</h5>
                                 <h6 class="authors">Nuo Chen*, <u>Lulin Liu*</u>, Zihao Li, Ziyao Zeng, Zihao Zhu, Wenyan Cong, Junyuan Hong, Yunhao Yang, Zhengzhong Tu, Yan Wang, Boris Ivanovic, Marco Pavone, Zhangyang Wang, Yang Zhou, Zhiwen Fan<sup>&dagger;</sup></h6>
-                                <p class="info"><span class="conference">Under review</span></p>
+                                <p class="info"><span class="conference">Under Review 2026</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pub-card" data-topic="egocentric-embodied 3d-vision" data-year="2026" data-selected="true">
+                    <div class="row">
+                        <div class="col-l col-xs-12 col-lg-3">
+                            <img src="imgs/publications/annadiff-cover.png" alt="AnnaDiff cover" />
+                        </div>
+                        <div class="col-r col-xs-12 col-lg-9">
+                            <div class="pub-card-body">
+                                <h5 class="title">Anatomically Compositional Latent Diffusion for Controllable 3D Brain MRI Generation</h5>
+                                <h6 class="authors">Huiwen Han*, <u>Lulin Liu*</u>, Bangya Liu, Yuanhao Cai, Nuo Chen, Jade Wang, Ziqian Xie, Chenyu You, Shuiwang Ji, Degui Zhi, Zhiwen Fan<sup>&dagger;</sup></h6>
+                                <p class="info"><span class="conference">Under Review 2026</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pub-card" data-topic="egocentric-embodied 3d-vision" data-year="2026" data-selected="true">
+                    <div class="row">
+                        <div class="col-l col-xs-12 col-lg-3">
+                            <video class="pub-hover-video" muted loop playsinline preload="metadata" aria-label="EndoMD-SLAM demo preview">
+                                <source src="videos/EndoSLAM.mp4" type="video/mp4" />
+                            </video>
+                        </div>
+                        <div class="col-r col-xs-12 col-lg-9">
+                            <div class="pub-card-body">
+                                <h5 class="title">EndoMD-SLAM: Endoscopic Gaussian Splatting SLAM under Optical Degradation with Memory and Static-Transient Decomposition</h5>
+                                <h6 class="authors">Nuo Chen*, Kangqi Ni*, <u>Lulin Liu</u>, Joga Ivatury, Ying Ding, Farshid Alambeigi, Tianlong Chen, Zhiwen Fan<sup>&dagger;</sup></h6>
+                                <p class="info"><span class="conference">Under Review 2026</span></p>
                             </div>
                         </div>
                     </div>
@@ -622,14 +657,15 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
                 <div class="pub-card" data-topic="egocentric-embodied" data-year="2026" data-selected="true">
                     <div class="row">
                         <div class="col-l col-xs-12 col-lg-3">
-                            <video class="pub-hover-video" muted loop playsinline preload="metadata" poster="imgs/dream2fix-cover.png" data-preview-time="25" aria-label="Dream2Fix demo preview">
-                                <source src="Dream2fix.mp4" type="video/mp4" />
+                            <video class="pub-hover-video" muted loop playsinline preload="metadata" poster="imgs/publications/dream2fix-cover.png" data-preview-time="25" aria-label="Dream2Fix demo preview">
+                                <source src="videos/Dream2fix.mp4" type="video/mp4" />
                             </video>
                         </div>
                         <div class="col-r col-xs-12 col-lg-9">
                             <div class="pub-card-body">
                                 <h5 class="title">Dream2Fix: Learning Actionable Manipulation Recovery via Counterfactual Failure Synthesis</h5>
-                                <h6 class="authors">Dayou Li, Jiuzhou Lei, Hao Wang, <u>Lulin Liu</u>, Yunhao Yang, Zihan Wang, Bangya Liu, Minghui Zheng, Zhiwen Fan<sup>&dagger;</sup></h6>
+                                <h6 class="authors">Dayou Li*, Jiuzhou Lei*, Hao Wang, <u>Lulin Liu</u>, Yunhao Yang, Zihan Wang, Bangya Liu, Minghui Zheng, Zhiwen Fan<sup>&dagger;</sup></h6>
+                                <p class="info"><span class="conference">Under Review 2026</span></p>
                                 <p class="info pub-links">
                                     <a class="pub-link-button" href="https://arxiv.org/pdf/2603.13528" target="_blank" rel="noopener">arXiv</a>
                                     <a class="pub-link-button" href="https://dream2fix.github.io/" target="_blank" rel="noopener">Project Page</a>
@@ -639,34 +675,6 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
                     </div>
                 </div>
                 <!-- Hidden for now: keep remaining papers hidden.
-                <div class="pub-card" data-topic="3d-vision" data-year="2026" data-selected="true">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <div class="pub-card-placeholder">ECCV<br />2026</div>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">Anatomically Compositional Latent Diffusion for Controllable 3D Brain MRI Generation</h5>
-                                <h6 class="authors">Huiwen Han*, <u>Lulin Liu*</u>, Bangya Liu, Yuanhao Cai, Nuo Chen, Jade Wang, Ziqian Xie, Chenyu You, Shuiwang Ji, Degui Zhi, Zhiwen Fan</h6>
-                                <p class="info"><span class="conference">ECCV, under review, 2026</span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="3d-vision" data-year="2026" data-selected="false">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <div class="pub-card-placeholder">IROS<br />2026</div>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">EndoMD-SLAM: Endoscopic Gaussian Splatting SLAM under Optical Degradation with Memory and Static-Transient Decomposition</h5>
-                                <h6 class="authors">Nuo Chen, Kangqi Ni, <u>Lulin Liu</u>, Joga Ivatury, Ying Ding, Farshid Alambeigi, Tianlong Chen, Zhiwen Fan</h6>
-                                <p class="info"><span class="conference">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), under review, 2026</span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
                 -->
             </div>
         </div>
@@ -882,7 +890,7 @@ $(function() {
         allTopics.push({name: $(allTopicsLink[topicId]).data("topic"), title: $(allTopicsLink[topicId]).html()});
     }
 
-    $("#publication-by-topic").click();
+    $("#publication-by-selected").click();
     $("#pub-card-container").removeClass("hide");
 });
 </script>
