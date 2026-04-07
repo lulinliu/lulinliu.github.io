@@ -321,6 +321,14 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
     border:1px solid #dddddd;
     border-radius:15px;
 }
+#pub-card-container .pub-card video{
+    width:100%;
+    margin:0 auto;
+    display:block;
+    border:1px solid #dddddd;
+    border-radius:15px;
+    background:#000000;
+}
 #pub-card-container .pub-card .pub-card-placeholder{
     display:flex;
     align-items:center;
@@ -352,6 +360,30 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
 #pub-card-container .pub-card .conference{color:#333333;font-weight:600}
 #pub-card-container .pub-card .note{display:block;color:#999999;text-decoration:none;font-size:14px}
 #pub-card-container .pub-card .info{margin-bottom:0;}
+#pub-card-container .pub-card .pub-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:8px;
+}
+#pub-card-container .pub-card .pub-link-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:6px 14px;
+    border:1px solid #d9d9d9;
+    border-radius:999px;
+    background:var(--link-button-background-color);
+    color:#333333;
+    font-weight:600;
+    line-height:1;
+    transition:background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+#pub-card-container .pub-card .pub-link-button:hover{
+    border-color:var(--link-color-hover);
+    color:var(--link-color-hover);
+    background:#fff8f0;
+}
 #pub-card-container .row{margin:0}
 #pub-card-container .col-l,
 #pub-card-container .col-r{vertical-align:top;display:inline-block;margin:0;padding-left:0px}
@@ -521,7 +553,10 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
                 <div class="pub-card mb-3" data-topic="egocentric-embodied" data-year="2026" data-selected="true">
                     <div class="row">
                         <div class="col-l col-xs-12 col-lg-3">
-                            <img src="imgs/egotl-cover.jpg" alt="EgoTL demo cover" />
+                            <video class="pub-hover-video" muted loop playsinline preload="metadata" poster="imgs/egotl-cover.jpg" aria-label="EgoTL demo preview">
+                                <source src="EgoTL-web.mp4" type="video/mp4" />
+                                <source src="EgoTL.mp4" type='video/mp4; codecs="hvc1"' />
+                            </video>
                         </div>
                         <div class="col-r col-xs-12 col-lg-9">
                             <div class="pub-card-body">
@@ -532,7 +567,45 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
                         </div>
                     </div>
                 </div>
-                <!-- Hidden for now: keep only EgoTL visible.
+                <div class="pub-card" data-topic="egocentric-embodied" data-year="2026" data-selected="true">
+                    <div class="row">
+                        <div class="col-l col-xs-12 col-lg-3">
+                            <video class="pub-hover-video" muted loop playsinline preload="metadata" aria-label="Egocentric World Model demo preview">
+                                <source src="egohoi_promo_draft_v28.mp4" type="video/mp4" />
+                            </video>
+                        </div>
+                        <div class="col-r col-xs-12 col-lg-9">
+                            <div class="pub-card-body">
+                                <h5 class="title">Egocentric World Model for Photorealistic Hand Object Interaction Synthesis</h5>
+                                <h6 class="authors">Dayou Li*, <u>Lulin Liu*</u>, Bangya Liu, Shijie Zhou, Jiu Feng, Ziqi Lu, Minghui Zheng, Chenyu You, Zhiwen Fan<sup>&dagger;</sup></h6>
+                                <p class="info pub-links">
+                                    <a class="pub-link-button" href="https://arxiv.org/pdf/2603.13615v1" target="_blank" rel="noopener">arXiv</a>
+                                    <a class="pub-link-button" href="https://egohoi.github.io/" target="_blank" rel="noopener">Project Page</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pub-card" data-topic="egocentric-embodied" data-year="2026" data-selected="true">
+                    <div class="row">
+                        <div class="col-l col-xs-12 col-lg-3">
+                            <video class="pub-hover-video" muted loop playsinline preload="metadata" poster="imgs/dream2fix-cover.png" data-preview-time="25" aria-label="Dream2Fix demo preview">
+                                <source src="Dream2fix.mp4" type="video/mp4" />
+                            </video>
+                        </div>
+                        <div class="col-r col-xs-12 col-lg-9">
+                            <div class="pub-card-body">
+                                <h5 class="title">Dream2Fix: Learning Actionable Manipulation Recovery via Counterfactual Failure Synthesis</h5>
+                                <h6 class="authors">Dayou Li, Jiuzhou Lei, Hao Wang, <u>Lulin Liu</u>, Yunhao Yang, Zihan Wang, Bangya Liu, Minghui Zheng, Zhiwen Fan<sup>&dagger;</sup></h6>
+                                <p class="info pub-links">
+                                    <a class="pub-link-button" href="https://arxiv.org/pdf/2603.13528" target="_blank" rel="noopener">arXiv</a>
+                                    <a class="pub-link-button" href="https://dream2fix.github.io/" target="_blank" rel="noopener">Project Page</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hidden for now: keep remaining papers hidden.
                 <div class="pub-card" data-topic="world-models" data-year="2026" data-selected="true">
                     <div class="row">
                         <div class="col-l col-xs-12 col-lg-3">
@@ -542,20 +615,6 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
                             <div class="pub-card-body">
                                 <h5 class="title">A Physics-Grounded Benchmark for Multi-Agent Dynamics in World Models</h5>
                                 <h6 class="authors">Nuo Chen*, <u>Lulin Liu*</u>, Zihao Li, Ziyao Zeng, Zihao Zhu, Wenyan Cong, Junyuan Hong, Yunhao Yang, Zhengzhong Tu, Yan Wang, Boris Ivanovic, Marco Pavone, Zhangyang Wang, Yang Zhou, Zhiwen Fan</h6>
-                                <p class="info"><span class="conference">ECCV, under review, 2026</span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="egocentric-embodied world-models" data-year="2026" data-selected="true">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <div class="pub-card-placeholder">ECCV<br />2026</div>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">Egocentric World Model for Photorealistic Hand Object Interaction Synthesis</h5>
-                                <h6 class="authors">Dayou Li*, <u>Lulin Liu*</u>, Bangya Liu, Shijie Zhou, Jiu Feng, Ziqi Lu, Minghui Zheng, Chenyu You, Zhiwen Fan</h6>
                                 <p class="info"><span class="conference">ECCV, under review, 2026</span></p>
                             </div>
                         </div>
@@ -584,20 +643,6 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
                             <div class="pub-card-body">
                                 <h5 class="title">EndoMD-SLAM: Endoscopic Gaussian Splatting SLAM under Optical Degradation with Memory and Static-Transient Decomposition</h5>
                                 <h6 class="authors">Nuo Chen, Kangqi Ni, <u>Lulin Liu</u>, Joga Ivatury, Ying Ding, Farshid Alambeigi, Tianlong Chen, Zhiwen Fan</h6>
-                                <p class="info"><span class="conference">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), under review, 2026</span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="egocentric-embodied" data-year="2026" data-selected="false">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <div class="pub-card-placeholder">IROS<br />2026</div>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">Learning Actionable Manipulation Recovery via Counterfactual Failure Synthesis</h5>
-                                <h6 class="authors">Dayou Li, Jiuzhou Lei, Hao Wang, <u>Lulin Liu</u>, Yunhao Yang, Zihan Wang, Bangya Liu, Minghui Zheng, Zhiwen Fan</h6>
                                 <p class="info"><span class="conference">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), under review, 2026</span></p>
                             </div>
                         </div>
@@ -663,10 +708,41 @@ $.fn.isInViewport = function() {
 var allPublications = null;
 var allTopics = [];
 
+function resetHoverVideo(video) {
+    var previewTime = parseFloat(video.dataset.previewTime || "0.01");
+    video.pause();
+
+    if (video.readyState >= 1) {
+        try {
+            video.currentTime = Math.min(previewTime, Math.max(video.duration - 0.01, 0));
+        } catch (e) {}
+        return;
+    }
+
+    $(video).one("loadedmetadata.hoverPreview", function() {
+        try {
+            video.currentTime = Math.min(previewTime, Math.max(video.duration - 0.01, 0));
+        } catch (e) {}
+    });
+}
+
 function playAllVideos() {
-  $("#pub-container video").each(function() {
-    this.play();
-  });
+    $("#pub-container .pub-hover-video").off(".hoverPreview");
+    $("#pub-container .pub-hover-video").each(function() {
+        resetHoverVideo(this);
+    });
+
+    $("#pub-container .pub-hover-video").on("mouseenter.hoverPreview", function() {
+        this.muted = true;
+        var playPromise = this.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(function() {});
+        }
+    });
+
+    $("#pub-container .pub-hover-video").on("mouseleave.hoverPreview", function() {
+        resetHoverVideo(this);
+    });
 }
 
 function publicationBySelected() {
