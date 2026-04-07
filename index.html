@@ -158,11 +158,27 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
 #main-content-container .col-avatar .contact .icon-link{
     display:inline-flex;
     align-items:center;
-    gap:6px;
+    justify-content:center;
+    width:36px;
+    height:36px;
+    font-size:22px;
 }
 #main-content-container .col-avatar .contact .icon-link i{
-    width:16px;
+    width:auto;
     text-align:center;
+}
+#main-content-container .col-avatar .contact .icon-links-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-top:4px;
+}
+#main-content-container .col-avatar .contact .icon-link.cv-link{
+    width:auto;
+    gap:6px;
+    padding:0 2px;
+    font-size:15px;
 }
 
 #main-content-container .col-info{height:100%;align-items:center;}
@@ -504,8 +520,11 @@ a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
                     <img class="avatar" src="imgs/avatar.png" alt="Lulin Liu portrait" />
                     <p class="contact">
                         <a href="mailto:liu02721@umn.edu">liu02721@umn.edu</a><br />
-                        <a class="icon-link" href="https://github.com/lulinliu" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i><span>GitHub</span></a><br />
-                        <a class="icon-link" href="https://scholar.google.com/citations?user=aYGjx3oAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><i class="fa fa-graduation-cap" aria-hidden="true"></i><span>Google Scholar</span></a>
+                        <span class="icon-links-row">
+                            <a class="icon-link" href="https://github.com/lulinliu" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+                            <a class="icon-link" href="https://scholar.google.com/citations?user=aYGjx3oAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><i class="fa fa-graduation-cap" aria-hidden="true"></i></a>
+                            <a class="icon-link cv-link" href="Lulin_Liu_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="CV" title="CV"><i class="fa fa-file-pdf-o" aria-hidden="true"></i><span>CV</span></a>
+                        </span>
                     </p>
                 </div>
                 <div class="col-sm-12 col-md-8">
