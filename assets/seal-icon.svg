@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <title>Baby seal</title>
+  <!-- A seal pup peeking over the water. -->
+  <path fill="#162f56" d="M11 4h10v1h3v2h2v2h2v4h1v10h-2v2h-4v2H9v-2H5v-2H3V13h1V9h2V7h2V5h3z"/>
+  <path fill="#fff" d="M11 6h10v1h3v2h2v4h1v9h-3v1h-3v2H11v-2H8v-1H5v-9h1V9h2V7h3z"/>
+  <path fill="#b2dbff" d="M21 7h3v2h2v4h1v9h-3v1h-3v2H11v-2H8v-1H5v-5h1v3h2v1h3v1h10v-1h2v-2h2v-7h-1V9h-3z"/>
+  <path fill="#162f56" d="M8 13h1v-1h2v1h1v3h-1v1H9v-1H8zm12 0h1v-1h2v1h1v3h-1v1h-2v-1h-1z"/>
+  <path fill="#fff" d="M9 13h1v1H9zm12 0h1v1h-1z"/>
+  <path fill="#fb91a8" d="M7 17h4v2H7zm14 0h4v2h-4z"/>
+  <path fill="#162f56" d="M14 15h4v2h-1v2h-2v-2h-1zm-2 3h1v1h2v1h-3zm5 1h2v-1h1v2h-3z"/>
+  <path fill="#39618b" d="M0 16h4v1H0zm1 4h4v1H1zm27-4h4v1h-4zm-1 4h4v1h-4z"/>
+  <path fill="#2974ed" d="M1 24h6v1h6v-1h6v1h6v-1h6v2h-5v1h-7v-1h-6v1H6v-1H1z"/>
+  <path fill="#162f56" d="M5 23h1v-2h5v1h2v4h-2v2H7v-1H5zm14-1h2v-1h5v2h1v4h-2v1h-4v-2h-2z"/>
+  <path fill="#fff" d="M7 23h4v3H7zm14 0h4v3h-4z"/>
+  <path fill="#acd9ff" d="M7 25h3v1H7zm15 0h3v1h-3z"/>
+  <path fill="#64bcff" d="M12 28h8v1h-8zm-7 1h4v1H5zm18 0h4v1h-4z"/>
+  <path fill="#ffb225" d="M5 1h2v2h2v2H7v2H5V5H3V3h2z"/>
+  <path fill="#ffdf68" d="M5 3h2v2H5z"/>
+</svg>

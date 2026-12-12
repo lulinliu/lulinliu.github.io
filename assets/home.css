@@ -295,7 +295,6 @@ dialog button:hover {background: #1279ab}
     :root {--bar: 64px}
     .wrap {width: min(89%, 565px)}
     .brand {font-size: 17px; gap: 8px}
-    .brand img {width: 28px}
     #menu {display: flex; background: none; border-color: transparent}
     .tools {padding: 0; gap: 8px}
     .tools::before, nav {display: none}
