@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Lulin Liu is a computer science student at the University of Minnesota, Twin Cities, working on computer vision, world models, embodied AI, and 3D scene understanding.">
+    <meta name="description" content="Lulin Liu is a research assistant at PHAI Lab and co-founder of Inkmind AI. Research topics include embodied AI, world models, and 3D scene understanding.">
     <meta name="keywords" content="Lulin Liu,Computer Vision,World Models,Embodied AI,3D Gaussian Splatting,Natural Language Processing">
     <meta name="author" content="Lulin Liu">
     <meta name="robots" content="index,follow,max-image-preview:large">
@@ -20,26 +20,44 @@
     <meta name="twitter:title" content="Lulin Liu | Personal Website">
     <meta name="twitter:description" content="Official homepage of Lulin Liu, featuring research, publications, highlights, and contact information.">
     <meta name="twitter:image" content="https://lulinliu.github.io/imgs/avatar.png">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" integrity="sha384-WskhaSGFgHYWDcbwN70/dfYBj47jz9qbsMId/iRN3ewGhXQFZCSftd1LZCfmhktB" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
-    <link href="https://fonts.googleapis.com/css?family=Titillium+Web:400,600,400italic,600italic,300,300italic" rel="stylesheet" type="text/css">
-    <link rel="icon" type="image/png" href="imgs/avatar.png">
+    <meta name="theme-color" content="#eff9ff">
+    <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+    <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/ocean.webp" as="image">
+    <script>
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.dataset.still = '';
+        try {
+            if (localStorage.getItem('theme') === 'night') document.documentElement.dataset.theme = 'night';
+            const motion = localStorage.getItem('motion');
+            if (motion) document.documentElement.toggleAttribute('data-still', motion === 'off');
+        } catch {}
+    </script>
+    <link rel="stylesheet" href="assets/home.css">
+    <noscript>
+        <style>
+            .tools, #older, .filters, #copy {display: none}
+            .floe, .glint, .floe img {animation: none; pointer-events: none}
+        </style>
+    </noscript>
+    <script defer src="assets/home.js"></script>
+    <script defer src="assets/swimmers.js"></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
       "url": "https://lulinliu.github.io/",
       "name": "Lulin Liu",
-      "description": "Official homepage of Lulin Liu, a computer science student and research assistant working on embodied AI, world models, and 3D scene understanding.",
+      "description": "Official homepage of Lulin Liu, a research assistant working on embodied AI, world models, and 3D scene understanding.",
       "mainEntity": {
         "@type": "Person",
         "name": "Lulin Liu",
         "url": "https://lulinliu.github.io/",
         "image": "https://lulinliu.github.io/imgs/avatar.png",
-        "jobTitle": "Computer Science Student and Research Assistant",
+        "jobTitle": "Research Assistant",
         "affiliation": {
-          "@type": "CollegeOrUniversity",
-          "name": "University of Minnesota Twin Cities"
+          "@type": "Organization",
+          "name": "PHAI Lab",
+          "url": "https://phai-lab.github.io/index.html"
         },
         "alumniOf": [
           {
@@ -65,894 +83,304 @@
     }
     </script>
 
-    <!--[if lt IE 9]>
-      <script src="http://cdn.bootcss.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-      <script src="http://cdn.bootcss.com/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
-
-    <style type="text/css">
-:root {
-    --background-color: #ffffff;
-    --highlight-color: #f09228;
-    --main-color: #111111;
-    --link-color: #1772d0;
-    --link-color-hover: #f09228;
-    --secondary-link-color: #1772d0;
-    --secondary-link-border-color: #dddddd;
-    --secondary-content-background-color: #ffffff;
-    --link-button-background-color: #ffffff;
-}
-
-body{
-    margin:0;
-    padding:0;
-    font-family:'Titillium Web', Verdana, Helvetica, sans-serif;
-    font-size:16px;
-    font-weight:400;
-    color:#222222;
-    background:
-        linear-gradient(180deg, #f6efff 0%, #faf6ff 34%, #ffffff 88%);
-    background-attachment:fixed;
-}
-a{color:var(--link-color);text-decoration:none}
-a:hover{color:var(--link-color-hover);cursor:pointer;text-decoration:none}
-#background{position:fixed;top:0;overflow:hidden;height:0}
-#wave-canvas{display:block;position:relative;top:0;left:5%;width:55%;min-width:850px;height:150px;border:0}
-#main{
-    margin:0 auto 30px;
-    padding:45px 30px 15px;
-    width:100%;
-    min-width:240px;
-    text-align:center;
-    background:transparent;
-}
-.highlight{color:var(--highlight-color);font-weight:600}
-.highlight:hover{color:var(--highlight-color);font-weight:600}
-
-.profile-pendant {display:none;bottom:-15px;right:-200px;position:absolute}
-@media (min-width: 768px) { .profile-pendant {display:block} }
-@media (max-width: 767px) { .profile-pendant {display:none} }
-
-.main-content{padding:0;text-align:center;cursor:default;text-align:center;}
-@media (min-width: 768px) {.main-content{width:66%;min-width:668px;margin:auto;}}
-@media (min-width: 1200px) {.main-content{width:66%;max-width:1080px;margin:auto;}}
-
-/* Avatar, Name, etc. */
-#main-content-container{
-    margin:0 auto;
-    padding:15px 0 0;
-    max-width:1080px;
-    border:none;
-    border-radius:0;
-    background:transparent;
-    box-shadow:none;
-}
-@media (min-width: 768px) { #main-content-container{padding:15px 0 0;} }
-#main-content-container .col-avatar{text-align:center;min-width:220px;}
-@media (min-width: 768px) { #main-content-container .col-avatar{text-align:center} }
-#main-content-container .col-avatar .avatar{
-    z-index:100;
-    width:200px;
-    height:200px;
-    display:block;
-    margin:0 auto;
-    border-radius:15px;
-    box-shadow:none;
-    border:none;
-    opacity:1;
-    object-fit:cover;
-    object-position:center;
-}
-#main-content-container .col-avatar .contact{
-    margin-top:12px;
-    font-size:15px;
-    line-height:1.6;
-    color:#333333;
-}
-#main-content-container .col-avatar .contact a{
-    color:var(--link-color);
-}
-#main-content-container .col-avatar .contact a:hover{
-    color:var(--link-color-hover);
-}
-#main-content-container .col-avatar .contact .icon-link{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    width:36px;
-    height:36px;
-    font-size:22px;
-}
-#main-content-container .col-avatar .contact .icon-link i{
-    width:auto;
-    text-align:center;
-}
-#main-content-container .col-avatar .contact .icon-links-row{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-    margin-top:4px;
-}
-#main-content-container .col-avatar .contact .icon-link.cv-link{
-    width:auto;
-    gap:6px;
-    padding:0 2px;
-    font-size:15px;
-}
-
-#main-content-container .col-info{height:100%;align-items:center;}
-#main-info-container{padding-top:15px}
-#main-info-container .col-name{text-align:center;margin-top:30px}
-@media (min-width: 768px) { #main-info-container .col-name{text-align:left;margin-top:0;} }
-#main-info-container .col-name .text{
-    text-align:left;
-    margin-bottom:0.7rem;
-    padding:0;
-    border-radius:0;
-    background:transparent;
-    border:none;
-    box-shadow:none;
-}
-#main-info-container .col-name .name{
-    color:#000000;
-    font-size:2.4em;
-    line-height:1.05;
-    letter-spacing:0;
-    margin-bottom:0.6rem;
-    font-family:'Titillium Web', Verdana, Helvetica, sans-serif;
-    font-weight:400;
-}
-#main-info-container .col-name .name span{
-    color:#000000;
-}
-#main-info-container .col-name .email{
-    color:#333333;
-    font-size:16px;
-    letter-spacing:0;
-    text-transform:none;
-    margin-bottom:0.8rem;
-}
-#main-info-container .col-name .email a{
-    font-weight:400;
-}
-#main-info-container .col-link{text-align:center;margin:-5px 0 -25px;}
-#main-info-container .col-link ul {margin:0px auto auto;padding:0;list-style:none;text-align:center}
-#main-info-container .col-link li {display:inline-block;margin:auto;padding:0 10px;color:#ccc;line-height:10px}
-#main-info-container .col-link li a{width:45px;height:45px;color:#ccc;padding:0;font-size:45px;line-height:45px}
-#main-info-container .col-link li a:focus,
-#main-info-container .col-link li a:hover{text-decoration:none;cursor:hand}
-#main-info-container .col-link li a.border{border:1px solid #ccc;border-radius:100%;}
-#main-info-container .col-link li a.padding{padding:0px 0px;font-size:22px}
-
-/* Other */
-.content-container{width:100%;padding:0 30px}
-.main-news-container{
-    margin:auto;
-    padding:0;
-    max-width:1080px;
-    text-align:left;
-    font-size:1rem;
-    line-height:1.4;
-    border:none;
-    border-radius:0;
-    background:transparent;
-    box-shadow:none;
-}
-@media (min-width: 1200px) { .main-news-container{padding:0;} }
-.main-news-container .subtitle{
-    margin-top:0px;
-    margin-bottom:0.5rem;
-    color:#000000;
-    font-size:22px;
-    letter-spacing:0;
-    font-family:'Titillium Web', Verdana, Helvetica, sans-serif;
-    font-weight:600;
-}
-.main-news-container .news-list{margin-bottom:0rem}
-.main-news-container .news-list{
-    padding-left:20px;
-    list-style:disc;
-}
-.main-news-container .news-list li{
-    margin:0 0 12px;
-    padding:0;
-    border-radius:0;
-    background:transparent;
-    border:none;
-    box-shadow:none;
-}
-
-#news-more{margin-top:0rem}
-#news-more-button{
-    display:inline-block;
-    margin-left:0;
-    margin-top:0.5rem;
-    padding:0;
-    border-radius:0;
-    background:transparent;
-    border:none;
-    box-shadow:none;
-}
-#pub-container{
-    margin:36px auto 0;
-    padding:0;
-    max-width:1080px;
-    text-align:left;
-    border:none;
-    border-radius:0;
-    background:transparent;
-    box-shadow:none;
-}
-#pub-container .subtitle{
-    color:#000000;
-    font-size:22px;
-    font-family:'Titillium Web', Verdana, Helvetica, sans-serif;
-    font-weight:600;
-}
-#pub-container .subtitle .pub-controls{
-    display:none;
-}
-#pub-container .subtitle a {font-size:18px; color: var(--secondary-link-color); font-weight:400}
-#pub-container .subtitle a.activated {color:#333333; font-weight:600}
-#pub-container .subtitle a.activated:focus,
-#pub-container .subtitle a.activated:hover {text-decoration:none;cursor:initial}
-
-#pub-container .subtitle-aux {
-    font-size:1rem;
-    padding:0;
-    border-radius:0;
-    background:transparent;
-    border:none;
-    box-shadow:none;
-    display:none;
-}
-#pub-container .subtitle-aux a.activated {color:#333333}
-#pub-container .subtitle-aux a.activated:focus,
-#pub-container .subtitle-aux a.activated:hover {text-decoration:none;cursor:initial}
-#pub-container .subtitle-aux .note{margin-left:1em;color:#999999;text-decoration:none;font-size:14px}
-
-#pub-card-container>h5{margin-bottom:5px 0}
-#pub-card-container .pub-card{
-    width:100%;
-    padding:12px 0 16px;
-    margin-bottom:18px;
-    font-size:1rem;
-    border-radius:0;
-    border:none;
-    background:transparent;
-    box-shadow:none;
-    transition:none;
-}
-#pub-card-container .pub-card:hover{
-    transform:none;
-    box-shadow:none;
-}
-#pub-card-container .pub-card .col-l{text-align:center;padding-top:10px}
-#pub-card-container .pub-card .col-r{padding-top:10px}
-@media (min-width: 768px) {
-  #pub-card-container .pub-card .col-l{flex:0 0 30%;max-width:30%}
-  #pub-card-container .pub-card .col-r{flex:0 0 70%;max-width:70%}
-}
-#pub-card-container .pub-card img{
-    width:100%;
-    margin:0 auto;
-    display:block;
-    border:1px solid #dddddd;
-    border-radius:15px;
-}
-#pub-card-container .pub-card video{
-    width:100%;
-    margin:0 auto;
-    display:block;
-    border:1px solid #dddddd;
-    border-radius:15px;
-    background:#000000;
-}
-#pub-card-container .pub-card .pub-card-placeholder{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    min-height:120px;
-    width:100%;
-    padding:1rem;
-    border:1px solid #dddddd;
-    border-radius:15px;
-    background:#f8f8f8;
-    color:#444444;
-    font-weight:600;
-    line-height:1.4;
-    text-align:center;
-    font-family:'Titillium Web', Verdana, Helvetica, sans-serif;
-    letter-spacing:0;
-}
-#pub-card-container .pub-card-body{width:100%;background:transparent;padding-left:0px}
-#pub-card-container .pub-card .title{
-    font-weight:600;
-    font-size:17px;
-    margin-bottom:4px;
-    line-height:1.35;
-    font-family:'Titillium Web', Verdana, Helvetica, sans-serif;
-}
-#pub-card-container .pub-card .authors{font-weight:400;color:#666666;margin-bottom:4px;line-height:1.4}
-#pub-card-container .pub-card .authors a{color:#666666}
-#pub-card-container .pub-card .authors u{color:#333333;font-weight:600;text-decoration:none}
-#pub-card-container .pub-card .conference{color:#333333;font-weight:600}
-.oral{color:#cc0000;font-weight:700}
-#pub-card-container .pub-card .note{display:block;color:#999999;text-decoration:none;font-size:14px}
-#pub-card-container .pub-card .info{margin-bottom:0;}
-#pub-card-container .pub-card .pub-links{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-top:8px;
-}
-#pub-card-container .pub-card .pub-link-button{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    padding:6px 14px;
-    border:1px solid #d9d9d9;
-    border-radius:999px;
-    background:var(--link-button-background-color);
-    color:#333333;
-    font-weight:600;
-    line-height:1;
-    transition:background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-#pub-card-container .pub-card .pub-link-button:hover{
-    border-color:var(--link-color-hover);
-    color:var(--link-color-hover);
-    background:#fff8f0;
-}
-#pub-card-container .row{margin:0}
-#pub-card-container .col-l,
-#pub-card-container .col-r{vertical-align:top;display:inline-block;margin:0;padding-left:0px}
-
-.gallery-container{
-    margin:36px auto 0;
-    padding:0;
-    max-width:1080px;
-    text-align:center;
-}
-.gallery-container .section-title{
-    margin:0 0 0.3rem;
-    color:#000000;
-    font-size:22px;
-    font-family:'Titillium Web', Verdana, Helvetica, sans-serif;
-    font-weight:600;
-    text-align:left;
-}
-.gallery-container .subtitle{
-    margin:0 0 1rem;
-    color:#666666;
-    font-size:1rem;
-    font-weight:400;
-}
-.photo-grid{
-    display:grid;
-    grid-auto-flow:column;
-    grid-auto-columns:calc((100% - 12px) / 2);
-    gap:12px;
-    width:min(100%, 720px);
-    margin:0 auto;
-    overflow-x:auto;
-    padding:2px 0 10px;
-    scroll-snap-type:x mandatory;
-    -webkit-overflow-scrolling:touch;
-}
-.photo-grid img{
-    display:block;
-    width:100%;
-    height:180px;
-    object-fit:cover;
-    border-radius:6px;
-    scroll-snap-align:center;
-}
-.photo-grid::-webkit-scrollbar{
-    height:8px;
-}
-.photo-grid::-webkit-scrollbar-track{
-    background:#f3f3f3;
-    border-radius:999px;
-}
-.photo-grid::-webkit-scrollbar-thumb{
-    background:#d2d2d2;
-    border-radius:999px;
-}
-
-#footer{padding:0 0 1.5em;margin-top:2rem;min-width:240px;background:transparent;font-size:14px;line-height:12px;text-align:left}
-#footer .container{max-width:540px;padding:0 45px;position:relative}
-#footer .visitor-map{
-    margin:0 auto;
-    text-align:center;
-}
-#footer .visitor-map a{
-    display:inline-block;
-}
-#footer .visitor-map img{
-    display:block;
-    width:260px;
-    max-width:100%;
-    height:auto;
-}
-#footer a{color:#666666}
-#footer a:hover{color:#333333}
-
-.bold{font-weight:600}
-.hide{display:none}
-@media (max-width: 767px) {
-    #main{
-        padding:28px 16px 10px;
-    }
-    .content-container{
-        padding:0 12px;
-    }
-    #main-content-container,
-    .main-news-container,
-    #pub-container{
-        padding:0;
-        border-radius:0;
-    }
-    .gallery-container{
-        padding:0;
-    }
-    .photo-grid{
-        grid-auto-columns:calc((100% - 10px) / 2);
-        gap:10px;
-        width:100%;
-    }
-    .photo-grid img{
-        height:120px;
-    }
-    #main-info-container .col-name .name{
-        font-size:2.1em;
-    }
-    #main-info-container .col-name .email span{
-        display:block;
-        margin:0 0 0.4rem 0;
-    }
-}
-    </style>
 </head>
-
-<body>
-<div id="main">
-    <div class="main-content">
-        <div id="main-content-container" class="container">
-            <div class="row">
-                <div class="col-sm-12 col-md-3 col-avatar">
-                    <img class="avatar" src="imgs/avatar.png" alt="Lulin Liu portrait" />
-                    <p class="contact">
-                        <a href="mailto:liu02721@umn.edu">liu02721@umn.edu</a><br />
-                        <span class="icon-links-row">
-                            <a class="icon-link" href="https://github.com/lulinliu" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
-                            <a class="icon-link" href="https://scholar.google.com/citations?user=aYGjx3oAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><i class="fa fa-graduation-cap" aria-hidden="true"></i></a>
-                            <a class="icon-link cv-link" href="Lulin_Liu_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="CV" title="CV"><i class="fa fa-file-pdf-o" aria-hidden="true"></i><span>CV</span></a>
-                        </span>
-                    </p>
-                </div>
-                <div class="col-sm-12 col-md-8">
-                    <div id="main-info-container">
-                        <div class="col-name">
-                            <h1 class="name"><span>Lulin Liu</span></h1>
-                            <p class="text">Currently, I am a research assistant in the <a href="https://phai-lab.github.io/index.html">PHAI Lab</a>, advised by <a href="https://zhiwenfan.github.io/">Dr. Fan</a>. Previously, I received my B.S. in Computer Science from the University of Minnesota, Twin Cities, and spent two years studying at China University of Geosciences, Wuhan. I am broadly interested in embodied AI, world models, and 3D scene understanding.</p>
-                            <p class="text">My long-term goal is to build intelligent systems that can continuously perceive, understand, and interact with the physical world. My current research focuses on embodied AI, world models, and 3D scene understanding.</p>
-                            <p class="text">I am also a <span class="bold">co-founder</span> of <a href="https://inkmind-ai.com/">Inkmind AI</a>, a research lab exploring the frontier of next-generation AI. Feel free to reach out if you would like to join us in pushing cutting-edge research forward.</p>
+<body id="about">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4q-1 0-1-2V5q0-2 2-2h8q2 0 2 2v1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .65a11.65 11.65 0 0 0-3.68 22.7c.59.1.8-.25.8-.56l-.02-2.15c-3.24.71-3.92-1.38-3.92-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.06-.72.08-.71.08-.71 1.17.09 1.79 1.21 1.79 1.21 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.27.74-1.56-2.59-.29-5.31-1.29-5.31-5.75 0-1.28.45-2.32 1.21-3.13-.12-.3-.53-1.49.11-3.09 0 0 .99-.31 3.2 1.2a11 11 0 0 1 5.84 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.79.12 3.09a4.5 4.5 0 0 1 1.21 3.13c0 4.47-2.73 5.45-5.32 5.74.42.37.79 1.07.79 2.16l-.02 3.18c0 .31.22.67.81.55A11.65 11.65 0 0 0 12 .65Z"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M.3 8.6 12 3l11.7 5.6L12 14.3zM5 12.4l7 3.4 7-3.4v5c-4 3.3-10 3.3-14 0z"/><path d="M22 9.5V17"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21.7 13.9A10 10 0 0 1 10.2 2.3 9.9 9.9 0 1 0 21.7 13.9Z"/><path d="M17.5 2v5m-2.5-2.5h5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M2 12h2m16 0h2M12 2v2m0 16v2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6M3 15v6h6M15 3h6v6M15 21h6v-6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 3h12v5c0 10-12 10-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 4v5m-4 0h8" fill="#ffce5f" stroke="#be730a"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9 3Q8 12 1 13q7 1 8 9 1-8 8-9Q10 12 9 3Z" fill="#ffce5f" stroke="#da912c"/><path d="M18 1v7m-3.5-3.5h7M20 16v5m-2.5-2.5h5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 1-5-3-9-1ZM12 6v15" fill="#a9e0ff"/><path d="M6 9q1.5-.2 3 .5m-3 3q1.5-.2 3 .5m6-3.5q1.5-.7 3-.5m-3 4q1.5-.7 3-.5"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4q2 0 2 2v10q0 2-2 2H3q-2 0-2-2V8q0-2 2-2Z" fill="#a9e0ff"/><circle cx="12" cy="13" r="4" fill="white"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><path d="m8 13-2 9 6-3 6 3-2-9"/><circle cx="12" cy="9" r="7" fill="#a9e0ff"/><path d="m9 9 2 2 4-4"/></symbol>
+</svg>
+<a href="#publications" class="skip">Skip to publications</a>
+<canvas id="swimmers" aria-hidden="true"></canvas>
+<header>
+    <div class="wrap bar">
+        <a class="brand" href="#about"><img src="assets/mark.svg" width="48" height="44" alt="">Lulin Liu</a>
+        <nav id="nav" aria-label="Main">
+            <a href="#about" aria-current="location">About</a>
+            <a href="#highlights">Highlights</a>
+            <a href="#publications">Publications</a>
+            <a href="#life">Life</a>
+        </nav>
+        <div class="tools">
+            <button id="motion" aria-label="Pause animation" title="Pause animation"><svg class="icon pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg></button>
+            <button id="theme" aria-label="Switch to night" title="Switch to night"><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+            <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+    </div>
+</header>
+<main>
+    <div class="sky">
+        <div class="wrap intro">
+            <div class="bio">
+                <div class="identity">
+                    <a class="portrait preview" href="imgs/avatar.png" aria-label="View portrait of Lulin Liu">
+                        <img src="assets/portrait.webp" width="130" height="130" alt="Lulin Liu at the beach">
+                    </a>
+                    <div>
+                        <h1>Lulin Liu<svg class="splash" aria-hidden="true" viewBox="0 0 60 54" fill="#2da7e3">
+                            <path d="M8 27Q6 0 15 2T8 27M17 34Q37 3 44 12T17 34M23 43Q56 31 54 42T23 43"/>
+                        </svg></h1>
+                        <div class="email">
+                            <a href="mailto:liu02721@umn.edu"><svg class="icon mail" aria-hidden="true"><use href="#i-mail"/></svg>liu02721@umn.edu</a>
+                            <button id="copy" aria-label="Copy email address" title="Copy email address"><svg class="icon copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon check" aria-hidden="true"><use href="#i-check"/></svg></button>
+                            <span role="status"></span>
                         </div>
                     </div>
+                </div>
+                <p>I’m a research assistant at <a href="https://phai-lab.github.io/index.html">PHAI Lab</a>, advised by <a href="https://zhiwenfan.github.io/">Dr. Fan</a>, and a co-founder of <a href="https://inkmind-ai.com/">Inkmind AI</a>.</p>
+                <p>I study <strong>embodied AI</strong>, <strong>world models</strong>, and <strong>3D scene understanding</strong>. I want to build AI that can continuously perceive, understand, and interact with the physical world.</p>
+                <p>I earned my B.S. in Computer Science at the University of Minnesota Twin Cities after two years at China University of Geosciences, Wuhan.</p>
+                <div class="contacts">
+                    <a href="https://github.com/lulinliu" target="_blank" rel="noopener noreferrer"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+                    <a href="https://scholar.google.com/citations?user=aYGjx3oAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><svg class="icon cap" aria-hidden="true"><use href="#i-cap"/></svg>Google Scholar</a>
+                    <a href="Lulin_Liu_CV.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon doc" aria-hidden="true"><use href="#i-doc"/></svg>CV<svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>
                 </div>
             </div>
+            <button class="floe" aria-label="Say hello to the seal">
+                <img src="assets/seal.webp" fetchpriority="high" width="990" height="660" alt="A white seal with a golden starfish on its head, floating on sea ice">
+                <span class="glint g1"></span><span class="glint g2"></span><span class="glint g3"></span>
+            </button>
         </div>
+        <svg class="surf" viewBox="0 0 1440 66" preserveAspectRatio="none" aria-hidden="true">
+            <path opacity=".5" d="M0 14Q260 68 521 28T1004 29T1440 6V66H0Z"/>
+            <path d="M0 29C184 63 386 59 627 30C887 -4 1106 76 1440 22V66H0Z"/>
+        </svg>
     </div>
-</div>
-
-<div class="main-content">
-    <div class="content-container">
-        <div class="main-news-container">
-            <h5 class="subtitle">Highlights</h5>
-            <ul class="news-list">
-                <li><span class="bold">[11/2026]</span> 🏆 OpenLongTail won the <span class="oral">Best Paper Award</span> at the CoRL 2026 Workshop on Grounded 4D Multimodal World Models for Autonomous Driving Decision Making!</li>
-                <li><span class="bold">[09/2026]</span> 🎉 DarkVGGT and AnaDiffusion were both accepted to NeurIPS 2026!</li>
-                <li><span class="bold">[06/2026]</span> 🎉 Two papers accepted to ECCV 2026 (one as <span class="oral">Oral</span>) and one to IROS 2026!</li>
-                <li><span class="bold">[02/2026]</span> 🎉 EgoTL was accepted to CVPR 2026 as a Findings paper. See you in Denver ⛰️, though sadly not for skiing this time 🎿</li>
-                <li><span class="bold">[08/2025]</span> 🧑‍🏫 Served as a Teaching Assistant for CSCI 4541: Natural Language Processing at the University of Minnesota.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="content-container">
-        <div id="pub-container">
-            <h5 class="subtitle">Publications
-            <span class="pub-controls">(
-                <a id="publication-by-selected" href="javascript:;" onClick="publicationBySelected();">show selected</a> /
-                <a id="publication-by-date" href="javascript:;" onClick="publicationByDate();">show all by date</a> /
-                <a id="publication-by-topic" href="javascript:;" onClick="publicationByTopic();">show all by topic</a>
-            )</span>
-            </h5>
-            <p class="subtitle-aux"><span class="bold">Topics:</span>
-                <a href="#topic-egocentric-embodied" onClick="return publicationByTopicSpecific(this)" data-topic="egocentric-embodied">Egocentric and Embodied AI</a> /
-                <span class="note">(*: indicates equal contribution; review status follows the CV.)</span>
-            </p>
-            <div id="pub-card-container" class="activated hide">
-                <div class="pub-card mb-3" data-topic="egocentric-embodied world-models" data-year="2026" data-selected="true">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="imgs/publications/openlongtail-cover.jpg" alt="OpenLongTail cover" />
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">OpenLongTail: Generative Scaling of Long-Tail Driving Data</h5>
-                                <h6 class="authors"><u>Lulin Liu*</u>, Nuo Chen*, Yan Wang, Bangya Liu, Wenyan Cong, Hezhen Hu, Boris Ivanovic, Hao Wang, Ziyao Zeng, Xinyu Gong, Yang Zhou, Zixiang Xiong, Dilin Wang, Zhangyang Wang, Weisong Shi, Ruohan Zhang, Marco Pavone, Zhiwen Fan<sup>&dagger;</sup></h6>
-                                <p class="info"><span class="conference">Under Review 2026</span></p>
-                                <p class="info"><span class="oral">🏆 Best Paper Award</span>, CoRL 2026 Workshop on Grounded 4D Multimodal World Models for Autonomous Driving Decision Making</p>
-                                <p class="info pub-links">
-                                    <a class="pub-link-button" href="https://arxiv.org/abs/2607.09655" target="_blank" rel="noopener">arXiv</a>
-                                    <a class="pub-link-button" href="https://openlongtail.github.io/" target="_blank" rel="noopener">Project Page</a>
-                                    <a class="pub-link-button" href="https://github.com/phai-lab/OpenLongTail" target="_blank" rel="noopener">Code</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="egocentric-embodied world-models" data-year="2026" data-selected="true">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="imgs/publications/CrashTwin.png" alt="CrashTwin cover" />
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">A Physics-Grounded Benchmark for Multi-Agent Dynamics in World Models</h5>
-                                <h6 class="authors">Nuo Chen*, <u>Lulin Liu*</u>, Zihao Li, Ziyao Zeng, Zihao Zhu, Wenyan Cong, Junyuan Hong, Yunhao Yang, Zhengzhong Tu, Yan Wang, Boris Ivanovic, Marco Pavone, Zhangyang Wang, Yang Zhou, Zhiwen Fan<sup>&dagger;</sup></h6>
-                                <p class="info"><span class="conference">ECCV 2026</span> <span class="oral">(Oral)</span></p>
-                                <p class="info pub-links">
-                                    <a class="pub-link-button" href="https://arxiv.org/abs/2606.28757" target="_blank" rel="noopener">arXiv</a>
-                                    <a class="pub-link-button" href="https://crash-twin.github.io/" target="_blank" rel="noopener">Project Page</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="egocentric-embodied" data-year="2026" data-selected="true">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <video class="pub-hover-video" muted loop playsinline preload="metadata" poster="imgs/publications/egotl-cover.jpg" aria-label="EgoTL demo preview">
-                                <source src="videos/EgoTL-web.mp4" type="video/mp4" />
-                                <source src="videos/EgoTL.mp4" type='video/mp4; codecs="hvc1"' />
-                            </video>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">EgoTL: Egocentric Think-Aloud Chains for Long-Horizon Tasks</h5>
-                                <h6 class="authors"><u>Lulin Liu*</u>, Dayou Li*, Yiqing Liang, Sicong Jiang, Hitesh Vijay, Hezhen Hu, Xuhai Xu, Zirui Liu, Srinivas Shakkottai, Manling Li, Zhiwen Fan<sup>&dagger;</sup></h6>
-                                <p class="info"><span class="conference">CVPR Findings 2026</span></p>
-                                <p class="info pub-links">
-                                    <a class="pub-link-button" href="https://arxiv.org/abs/2604.09535v1" target="_blank" rel="noopener">arXiv</a>
-                                    <a class="pub-link-button" href="https://ego-tl.github.io/" target="_blank" rel="noopener">Project Page</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="egocentric-embodied" data-year="2026" data-selected="true">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <video class="pub-hover-video" muted loop playsinline preload="metadata" aria-label="Egocentric World Model demo preview">
-                                <source src="videos/egohoi_promo_draft_v28.mp4" type="video/mp4" />
-                            </video>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">Egocentric World Model for Photorealistic Hand Object Interaction Synthesis</h5>
-                                <h6 class="authors">Dayou Li*, <u>Lulin Liu*</u>, Bangya Liu, Shijie Zhou, Jiu Feng, Ziqi Lu, Minghui Zheng, Chenyu You, Zhiwen Fan<sup>&dagger;</sup></h6>
-                                <p class="info"><span class="conference">ECCV 2026</span></p>
-                                <p class="info pub-links">
-                                    <a class="pub-link-button" href="https://arxiv.org/pdf/2603.13615v1" target="_blank" rel="noopener">arXiv</a>
-                                    <a class="pub-link-button" href="https://egohoi.github.io/" target="_blank" rel="noopener">Project Page</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="egocentric-embodied 3d-vision" data-year="2026" data-selected="true">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="imgs/publications/annadiff-cover.png" alt="AnnaDiff cover" />
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">Anatomically Compositional Latent Diffusion for Controllable 3D Brain MRI Generation</h5>
-                                <h6 class="authors">Huiwen Han*, <u>Lulin Liu*</u>, Bangya Liu, Yuanhao Cai, Nuo Chen, Jade Wang, Ziqian Xie, Chenyu You, Shuiwang Ji, Degui Zhi, Zhiwen Fan<sup>&dagger;</sup></h6>
-                                <p class="info"><span class="conference">NeurIPS 2026</span></p>
-                                <p class="info pub-links">
-                                    <a class="pub-link-button" href="https://arxiv.org/abs/2608.23014" target="_blank" rel="noopener">arXiv</a>
-                                    <a class="pub-link-button" href="https://anadiffusion.github.io/" target="_blank" rel="noopener">Project Page</a>
-                                    <a class="pub-link-button" href="https://github.com/phai-lab/AnaDiffusion" target="_blank" rel="noopener">Code</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="egocentric-embodied 3d-vision" data-year="2026" data-selected="true">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <video class="pub-hover-video" muted loop playsinline preload="metadata" aria-label="EndoMD-SLAM demo preview">
-                                <source src="videos/EndoSLAM.mp4" type="video/mp4" />
-                            </video>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">EndoMD-SLAM: Endoscopic Gaussian Splatting SLAM under Optical Degradation with Memory and Static-Transient Decomposition</h5>
-                                <h6 class="authors">Nuo Chen*, Kangqi Ni*, <u>Lulin Liu</u>, Joga Ivatury, Ying Ding, Farshid Alambeigi, Tianlong Chen, Zhiwen Fan<sup>&dagger;</sup></h6>
-                                <p class="info"><span class="conference">IROS 2026</span></p>
-                                <p class="info pub-links">
-                                    <a class="pub-link-button" href="https://drive.google.com/file/d/1LwLzsoYpwu0I-IwUcCGItMk6FLIhxR6M/view?usp=sharing" target="_blank" rel="noopener">Paper</a>
-                                    <a class="pub-link-button" href="https://github.com/phai-lab/EndoMD-SLAM" target="_blank" rel="noopener">Code</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="egocentric-embodied 3d-vision" data-year="2026" data-selected="true">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <video class="pub-hover-video" muted loop playsinline preload="metadata" poster="imgs/publications/darkvggt-cover.jpg" data-preview-time="3.3" aria-label="DarkVGGT demo preview">
-                                <source src="videos/DarkVGGT.mp4" type="video/mp4" />
-                            </video>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">DarkVGGT: Seeing Through Darkness Using Thermal Geometry without Daylight Tax</h5>
-                                <h6 class="authors">Minseong Kweon, Wenyuan Zhao, Nuo Chen, <u>Lulin Liu</u>, Huiwen Han, Zihao Zhu, Srinivas Shakkottai, Chao Tian, Zhiwen Fan<sup>&dagger;</sup></h6>
-                                <p class="info"><span class="conference">NeurIPS 2026</span></p>
-                                <p class="info pub-links">
-                                    <a class="pub-link-button" href="https://arxiv.org/abs/2606.11326" target="_blank" rel="noopener">arXiv</a>
-                                    <a class="pub-link-button" href="https://darkvggt.github.io/" target="_blank" rel="noopener">Project Page</a>
-                                    <a class="pub-link-button" href="https://github.com/phai-lab/DarkVGGT" target="_blank" rel="noopener">Code</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="egocentric-embodied" data-year="2026" data-selected="true">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <video class="pub-hover-video" muted loop playsinline preload="metadata" poster="imgs/publications/dream2fix-cover.png" data-preview-time="25" aria-label="Dream2Fix demo preview">
-                                <source src="videos/Dream2fix.mp4" type="video/mp4" />
-                            </video>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">Dream2Fix: Learning Actionable Manipulation Recovery via Counterfactual Failure Synthesis</h5>
-                                <h6 class="authors">Dayou Li*, Jiuzhou Lei*, Hao Wang, <u>Lulin Liu</u>, Yunhao Yang, Zihan Wang, Bangya Liu, Minghui Zheng, Zhiwen Fan<sup>&dagger;</sup></h6>
-                                <p class="info"><span class="conference">Under Review 2026</span></p>
-                                <p class="info pub-links">
-                                    <a class="pub-link-button" href="https://arxiv.org/pdf/2603.13528" target="_blank" rel="noopener">arXiv</a>
-                                    <a class="pub-link-button" href="https://dream2fix.github.io/" target="_blank" rel="noopener">Project Page</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Hidden for now: keep remaining papers hidden.
-                -->
+    <div class="content wrap">
+        <section id="highlights">
+            <div class="section-head">
+                <h2><svg class="icon spark" aria-hidden="true"><use href="#i-spark"/></svg>Highlights</h2>
+                <button id="older" aria-expanded="true" aria-controls="updates">Show less <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
-        </div>
-    </div>
-</div>
-
-<div class="main-content">
-    <div class="content-container">
-        <div class="main-news-container">
-            <h5 class="subtitle">Service</h5>
-            <ul class="news-list">
-                <li>Reviewer: IROS 2026</li>
-            </ul>
-        </div>
-    </div>
-</div>
-
-<div class="main-content">
-    <div class="content-container">
-        <div class="gallery-container">
-            <h5 class="section-title">Lifestyle</h5>
-            <p class="subtitle">Denver in 2025</p>
-            <div class="photo-grid">
-                <img src="imgs/denver-2025-1.png" alt="Denver 2025 photo 1" />
-                <img src="imgs/denver-2025-2.jpg" alt="Denver 2025 photo 2" />
-                <img src="imgs/denver-2025-3.png" alt="Denver 2025 photo 3" />
-                <img src="imgs/denver-2025-4.jpg" alt="Denver 2025 photo 4" />
+            <ol id="updates">
+                <li>
+                    <time datetime="2026-11">Nov 2026</time>
+                    <div><a href="#openlongtail">OpenLongTail</a> won the <strong class="prize"><svg class="icon trophy" aria-hidden="true"><use href="#i-trophy"/></svg> Best Paper Award</strong> at the CoRL 2026 Workshop on Grounded 4D Multimodal World Models for Autonomous Driving Decision Making!</div>
+                </li>
+                <li>
+                    <time datetime="2026-09">Sep 2026</time>
+                    <div><a href="#darkvggt">DarkVGGT</a> and <a href="#anadiffusion">AnaDiffusion</a> were accepted to <strong>NeurIPS 2026</strong>!</div>
+                </li>
+                <li>
+                    <time datetime="2026-06">Jun 2026</time>
+                    <div>Two papers accepted to <strong>ECCV 2026</strong> (one <a href="#crashtwin">Oral</a>) and one to <strong>IROS 2026</strong>!</div>
+                </li>
+                <li>
+                    <time datetime="2026-02">Feb 2026</time>
+                    <div><a href="#egotl">EgoTL</a> was accepted to <strong>CVPR 2026</strong> as a Findings paper. See you in Denver, though sadly not for skiing this time!</div>
+                </li>
+                <li>
+                    <time datetime="2025-08">Aug 2025</time>
+                    <div>I served as a teaching assistant for CSCI 4541, Natural Language Processing, at the University of Minnesota.</div>
+                </li>
+            </ol>
+        </section>
+        <section id="publications">
+            <div class="section-head">
+                <h2><svg class="icon book" aria-hidden="true"><use href="#i-book"/></svg>Publications</h2>
+                <div class="filters" role="group" aria-label="Filter publications by topic">
+                    <button data-filter="all" aria-pressed="true">All</button>
+                    <button data-filter="world-models" aria-pressed="false">World Models</button>
+                    <button data-filter="egocentric-embodied" aria-pressed="false">Embodied AI</button>
+                    <button data-filter="3d-vision" aria-pressed="false">3D Vision</button>
+                </div>
             </div>
-        </div>
+            <p class="note">* Equal contribution. Review status follows my CV.</p>
+            <div id="papers">
+                <article id="openlongtail" data-topic="world-models" data-year="2026">
+                    <a class="preview" href="imgs/publications/openlongtail-cover.jpg" aria-label="Open image for OpenLongTail: Generative Scaling of Long-Tail Driving Data">
+                        <img src="assets/previews/openlongtail-cover.webp" loading="lazy" alt="">
+                        <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg>
+                    </a>
+                    <div>
+                        <p class="venue"><span class="conference">Under Review 2026</span></p>
+                        <h3><a href="https://arxiv.org/abs/2607.09655" target="_blank" rel="noopener">OpenLongTail: Generative Scaling of Long-Tail Driving Data</a></h3>
+                        <p class="authors"><strong>Lulin Liu*</strong>, Nuo Chen*, Yan Wang, Bangya Liu, Wenyan Cong, Hezhen Hu, Boris Ivanovic, Hao Wang, Ziyao Zeng, Xinyu Gong, Yang Zhou, Zixiang Xiong, Dilin Wang, Zhangyang Wang, Weisong Shi, Ruohan Zhang, Marco Pavone, Zhiwen Fan<sup>&dagger;</sup></p>
+                        <p class="award"><svg class="icon trophy" aria-hidden="true"><use href="#i-trophy"/></svg><span><b>Best Paper Award</b>, CoRL 2026 Workshop on Grounded 4D Multimodal World Models for Autonomous Driving Decision Making</span></p>
+                        <div class="resources">
+                            <a href="https://arxiv.org/abs/2607.09655" target="_blank" rel="noopener"><svg class="icon doc" aria-hidden="true"><use href="#i-doc"/></svg>arXiv</a>
+                            <a href="https://openlongtail.github.io/" target="_blank" rel="noopener"><svg class="icon globe" aria-hidden="true"><use href="#i-globe"/></svg>Project Page</a>
+                            <a href="https://github.com/phai-lab/OpenLongTail" target="_blank" rel="noopener"><svg class="icon code" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
+                        </div>
+                    </div>
+                </article>
+                <article id="crashtwin" data-topic="world-models" data-year="2026">
+                    <a class="preview" href="imgs/publications/CrashTwin.png" aria-label="Open image for A Physics-Grounded Benchmark for Multi-Agent Dynamics in World Models">
+                        <img src="assets/previews/CrashTwin.webp" loading="lazy" alt="">
+                        <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg>
+                    </a>
+                    <div>
+                        <p class="venue"><span class="conference">ECCV 2026</span> <span class="oral">(Oral)</span></p>
+                        <h3><a href="https://arxiv.org/abs/2606.28757" target="_blank" rel="noopener">A Physics-Grounded Benchmark for Multi-Agent Dynamics in World Models</a></h3>
+                        <p class="authors">Nuo Chen*, <strong>Lulin Liu*</strong>, Zihao Li, Ziyao Zeng, Zihao Zhu, Wenyan Cong, Junyuan Hong, Yunhao Yang, Zhengzhong Tu, Yan Wang, Boris Ivanovic, Marco Pavone, Zhangyang Wang, Yang Zhou, Zhiwen Fan<sup>&dagger;</sup></p>
+                        <div class="resources">
+                            <a href="https://arxiv.org/abs/2606.28757" target="_blank" rel="noopener"><svg class="icon doc" aria-hidden="true"><use href="#i-doc"/></svg>arXiv</a>
+                            <a href="https://crash-twin.github.io/" target="_blank" rel="noopener"><svg class="icon globe" aria-hidden="true"><use href="#i-globe"/></svg>Project Page</a>
+                        </div>
+                    </div>
+                </article>
+                <article id="egotl" data-topic="egocentric-embodied" data-year="2026">
+                    <a class="preview" href="videos/EgoTL-web.mp4" aria-label="Open video for EgoTL: Egocentric Think-Aloud Chains for Long-Horizon Tasks">
+                        <video aria-hidden="true" preload="none" poster="assets/previews/egotl-cover.webp" muted loop playsinline>
+                            <source src="videos/EgoTL-web.mp4" type="video/mp4" />
+                            <source src="videos/EgoTL.mp4" type='video/mp4; codecs="hvc1"' />
+                        </video>
+                        <svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg>
+                    </a>
+                    <div>
+                        <p class="venue"><span class="conference">CVPR Findings 2026</span></p>
+                        <h3><a href="https://arxiv.org/abs/2604.09535v1" target="_blank" rel="noopener">EgoTL: Egocentric Think-Aloud Chains for Long-Horizon Tasks</a></h3>
+                        <p class="authors"><strong>Lulin Liu*</strong>, Dayou Li*, Yiqing Liang, Sicong Jiang, Hitesh Vijay, Hezhen Hu, Xuhai Xu, Zirui Liu, Srinivas Shakkottai, Manling Li, Zhiwen Fan<sup>&dagger;</sup></p>
+                        <div class="resources">
+                            <a href="https://arxiv.org/abs/2604.09535v1" target="_blank" rel="noopener"><svg class="icon doc" aria-hidden="true"><use href="#i-doc"/></svg>arXiv</a>
+                            <a href="https://ego-tl.github.io/" target="_blank" rel="noopener"><svg class="icon globe" aria-hidden="true"><use href="#i-globe"/></svg>Project Page</a>
+                        </div>
+                    </div>
+                </article>
+                <article id="egohoi" data-topic="world-models egocentric-embodied" data-year="2026">
+                    <a class="preview" href="videos/egohoi_promo_draft_v28.mp4" aria-label="Open video for Egocentric World Model for Photorealistic Hand Object Interaction Synthesis">
+                        <video aria-hidden="true" preload="none" poster="assets/previews/egohoi.webp" muted loop playsinline>
+                            <source src="videos/egohoi_promo_draft_v28.mp4" type="video/mp4" />
+                        </video>
+                        <svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg>
+                    </a>
+                    <div>
+                        <p class="venue"><span class="conference">ECCV 2026</span></p>
+                        <h3><a href="https://arxiv.org/pdf/2603.13615v1" target="_blank" rel="noopener">Egocentric World Model for Photorealistic Hand Object Interaction Synthesis</a></h3>
+                        <p class="authors">Dayou Li*, <strong>Lulin Liu*</strong>, Bangya Liu, Shijie Zhou, Jiu Feng, Ziqi Lu, Minghui Zheng, Chenyu You, Zhiwen Fan<sup>&dagger;</sup></p>
+                        <div class="resources">
+                            <a href="https://arxiv.org/pdf/2603.13615v1" target="_blank" rel="noopener"><svg class="icon doc" aria-hidden="true"><use href="#i-doc"/></svg>arXiv</a>
+                            <a href="https://egohoi.github.io/" target="_blank" rel="noopener"><svg class="icon globe" aria-hidden="true"><use href="#i-globe"/></svg>Project Page</a>
+                        </div>
+                    </div>
+                </article>
+                <article id="anadiffusion" data-topic="3d-vision" data-year="2026">
+                    <a class="preview" href="imgs/publications/annadiff-cover.png" aria-label="Open image for Anatomically Compositional Latent Diffusion for Controllable 3D Brain MRI Generation">
+                        <img src="assets/previews/annadiff-cover.webp" loading="lazy" alt="">
+                        <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg>
+                    </a>
+                    <div>
+                        <p class="venue"><span class="conference">NeurIPS 2026</span></p>
+                        <h3><a href="https://arxiv.org/abs/2608.23014" target="_blank" rel="noopener">Anatomically Compositional Latent Diffusion for Controllable 3D Brain MRI Generation</a></h3>
+                        <p class="authors">Huiwen Han*, <strong>Lulin Liu*</strong>, Bangya Liu, Yuanhao Cai, Nuo Chen, Jade Wang, Ziqian Xie, Chenyu You, Shuiwang Ji, Degui Zhi, Zhiwen Fan<sup>&dagger;</sup></p>
+                        <div class="resources">
+                            <a href="https://arxiv.org/abs/2608.23014" target="_blank" rel="noopener"><svg class="icon doc" aria-hidden="true"><use href="#i-doc"/></svg>arXiv</a>
+                            <a href="https://anadiffusion.github.io/" target="_blank" rel="noopener"><svg class="icon globe" aria-hidden="true"><use href="#i-globe"/></svg>Project Page</a>
+                            <a href="https://github.com/phai-lab/AnaDiffusion" target="_blank" rel="noopener"><svg class="icon code" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
+                        </div>
+                    </div>
+                </article>
+                <article id="endoslam" data-topic="3d-vision" data-year="2026">
+                    <a class="preview" href="videos/EndoSLAM.mp4" aria-label="Open video for EndoMD-SLAM: Endoscopic Gaussian Splatting SLAM under Optical Degradation with Memory and Static-Transient Decomposition">
+                        <video aria-hidden="true" preload="none" poster="assets/previews/endoslam.webp" muted loop playsinline>
+                            <source src="videos/EndoSLAM.mp4" type="video/mp4" />
+                        </video>
+                        <svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg>
+                    </a>
+                    <div>
+                        <p class="venue"><span class="conference">IROS 2026</span></p>
+                        <h3><a href="https://drive.google.com/file/d/1LwLzsoYpwu0I-IwUcCGItMk6FLIhxR6M/view?usp=sharing" target="_blank" rel="noopener">EndoMD-SLAM: Endoscopic Gaussian Splatting SLAM under Optical Degradation with Memory and Static-Transient Decomposition</a></h3>
+                        <p class="authors">Nuo Chen*, Kangqi Ni*, <strong>Lulin Liu</strong>, Joga Ivatury, Ying Ding, Farshid Alambeigi, Tianlong Chen, Zhiwen Fan<sup>&dagger;</sup></p>
+                        <div class="resources">
+                            <a href="https://drive.google.com/file/d/1LwLzsoYpwu0I-IwUcCGItMk6FLIhxR6M/view?usp=sharing" target="_blank" rel="noopener"><svg class="icon doc" aria-hidden="true"><use href="#i-doc"/></svg>Paper</a>
+                            <a href="https://github.com/phai-lab/EndoMD-SLAM" target="_blank" rel="noopener"><svg class="icon code" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
+                        </div>
+                    </div>
+                </article>
+                <article id="darkvggt" data-topic="3d-vision" data-year="2026">
+                    <a class="preview" href="videos/DarkVGGT.mp4" aria-label="Open video for DarkVGGT: Seeing Through Darkness Using Thermal Geometry without Daylight Tax">
+                        <video aria-hidden="true" preload="none" poster="assets/previews/darkvggt-cover.webp" muted loop playsinline data-preview-time="3.3">
+                            <source src="assets/previews/darkvggt.mp4" type="video/mp4" />
+                            <source src="videos/DarkVGGT.mp4" type='video/mp4; codecs="hvc1"' />
+                        </video>
+                        <svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg>
+                    </a>
+                    <div>
+                        <p class="venue"><span class="conference">NeurIPS 2026</span></p>
+                        <h3><a href="https://arxiv.org/abs/2606.11326" target="_blank" rel="noopener">DarkVGGT: Seeing Through Darkness Using Thermal Geometry without Daylight Tax</a></h3>
+                        <p class="authors">Minseong Kweon, Wenyuan Zhao, Nuo Chen, <strong>Lulin Liu</strong>, Huiwen Han, Zihao Zhu, Srinivas Shakkottai, Chao Tian, Zhiwen Fan<sup>&dagger;</sup></p>
+                        <div class="resources">
+                            <a href="https://arxiv.org/abs/2606.11326" target="_blank" rel="noopener"><svg class="icon doc" aria-hidden="true"><use href="#i-doc"/></svg>arXiv</a>
+                            <a href="https://darkvggt.github.io/" target="_blank" rel="noopener"><svg class="icon globe" aria-hidden="true"><use href="#i-globe"/></svg>Project Page</a>
+                            <a href="https://github.com/phai-lab/DarkVGGT" target="_blank" rel="noopener"><svg class="icon code" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
+                        </div>
+                    </div>
+                </article>
+                <article id="dream2fix" data-topic="egocentric-embodied" data-year="2026">
+                    <a class="preview" href="videos/Dream2fix.mp4" aria-label="Open video for Dream2Fix: Learning Actionable Manipulation Recovery via Counterfactual Failure Synthesis">
+                        <video aria-hidden="true" preload="none" poster="assets/previews/dream2fix-cover.webp" muted loop playsinline data-preview-time="25">
+                            <source src="videos/Dream2fix.mp4" type="video/mp4" />
+                        </video>
+                        <svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg>
+                    </a>
+                    <div>
+                        <p class="venue"><span class="conference">Under Review 2026</span></p>
+                        <h3><a href="https://arxiv.org/pdf/2603.13528" target="_blank" rel="noopener">Dream2Fix: Learning Actionable Manipulation Recovery via Counterfactual Failure Synthesis</a></h3>
+                        <p class="authors">Dayou Li*, Jiuzhou Lei*, Hao Wang, <strong>Lulin Liu</strong>, Yunhao Yang, Zihan Wang, Bangya Liu, Minghui Zheng, Zhiwen Fan<sup>&dagger;</sup></p>
+                        <div class="resources">
+                            <a href="https://arxiv.org/pdf/2603.13528" target="_blank" rel="noopener"><svg class="icon doc" aria-hidden="true"><use href="#i-doc"/></svg>arXiv</a>
+                            <a href="https://dream2fix.github.io/" target="_blank" rel="noopener"><svg class="icon globe" aria-hidden="true"><use href="#i-globe"/></svg>Project Page</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section id="service">
+            <h2><svg class="icon badge" aria-hidden="true"><use href="#i-badge"/></svg>Service</h2>
+            <p>Reviewer for <strong>IROS 2026</strong></p>
+        </section>
+        <section id="life">
+            <div class="section-head">
+                <h2><svg class="icon cam" aria-hidden="true"><use href="#i-cam"/></svg>Life</h2>
+                <span>Denver, 2025</span>
+            </div>
+            <div class="photos">
+                <a class="preview" href="imgs/denver-2025-1.png"><img src="assets/previews/denver-1.webp" loading="lazy" alt="On the slopes with the Rockies in the distance"><svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></a>
+                <a class="preview" href="imgs/denver-2025-2.jpg"><img src="assets/previews/denver-2.webp" loading="lazy" alt="Skiing through the trees at sunset"><svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></a>
+                <a class="preview" href="imgs/denver-2025-3.png"><img src="assets/previews/denver-3.webp" loading="lazy" alt="Heading down a sunlit ski run"><svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></a>
+                <a class="preview" href="imgs/denver-2025-4.jpg"><img src="assets/previews/denver-4.webp" loading="lazy" alt="A turn on a snowy slope surrounded by pines"><svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></a>
+            </div>
+        </section>
     </div>
-</div>
-
-<div id="footer">
-    <div class="container">
-        <div class="visitor-map" aria-label="Visitor map">
-            <a href="https://mapmyvisitors.com/web/1c3oq" title="Visit tracker">
-                <img src="https://mapmyvisitors.com/map.png?d=pHSHl-22KBE4reXqjT9KNkMDvvB2XMNmSEYDx2wgUg4&cl=ffffff" alt="Visitor map" />
-            </a>
+</main>
+<footer>
+    <div class="wrap">
+        <img src="assets/mark.svg" width="54" height="50" alt="">
+        <div>
+            <strong>Lulin Liu</strong>
+            <p>Interested in collaborating or joining Inkmind AI? <a href="mailto:liu02721@umn.edu">Get in touch <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a></p>
         </div>
+        <a class="visitor" href="https://mapmyvisitors.com/web/1c3oq" title="Visit tracker">
+            <img loading="lazy" src="https://mapmyvisitors.com/map.png?d=pHSHl-22KBE4reXqjT9KNkMDvvB2XMNmSEYDx2wgUg4&amp;cl=ffffff" alt="Visitor map" width="124" height="60">
+        </a>
+        <a class="top" href="#about" aria-label="Back to top"><svg class="icon up" aria-hidden="true"><use href="#i-up"/></svg></a>
     </div>
-</div>
-
-<script src="https://code.jquery.com/jquery-3.1.1.min.js" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.0/js/tether.min.js"
-        integrity="sha384-DztdAPBWPRXSA/3eYEEUWrWCy7G5KFbe8fFjk5JAIxUYHKkDx6Qin1DkWx51bBrb" crossorigin="anonymous"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js"
-        integrity="sha384-vBWWzlZJ8ea9aCX4pEW3rVHjgjt7zpkNpZk+02D9phzyeVkE+jo0ieGizqPLForn" crossorigin="anonymous"></script>
-<script type="text/javascript" src="static/js/jquery.color.min.js"></script>
-<script type="text/javascript">
-$.fn.isInViewport = function() {
-    var elementTop = $(this).offset().top;
-    var elementBottom = elementTop + $(this).outerHeight();
-    var viewportTop = $(window).scrollTop();
-    var viewportBottom = viewportTop + $(window).height();
-    return elementBottom > viewportTop && elementTop < viewportBottom;
-};
-
-var allPublications = null;
-var allTopics = [];
-
-function resetHoverVideo(video) {
-    var previewTime = parseFloat(video.dataset.previewTime || "0.01");
-    video.pause();
-
-    if (video.readyState >= 1) {
-        try {
-            video.currentTime = Math.min(previewTime, Math.max(video.duration - 0.01, 0));
-        } catch (e) {}
-        return;
-    }
-
-    $(video).one("loadedmetadata.hoverPreview", function() {
-        try {
-            video.currentTime = Math.min(previewTime, Math.max(video.duration - 0.01, 0));
-        } catch (e) {}
-    });
-}
-
-function playAllVideos() {
-    $("#pub-container .pub-hover-video").off(".hoverPreview");
-    $("#pub-container .pub-hover-video").each(function() {
-        resetHoverVideo(this);
-    });
-
-    $("#pub-container .pub-hover-video").on("mouseenter.hoverPreview", function() {
-        this.muted = true;
-        var playPromise = this.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-            playPromise.catch(function() {});
-        }
-    });
-
-    $("#pub-container .pub-hover-video").on("mouseleave.hoverPreview", function() {
-        resetHoverVideo(this);
-    });
-}
-
-function publicationBySelected() {
-    var a = $("#publication-by-selected");
-    if (a.hasClass("activated")) {
-        return;
-    }
-
-    $("#pub-container .subtitle a").removeClass("activated");
-    $("#pub-container .subtitle-aux a").removeClass("activated");
-    a.addClass("activated");
-
-    $("#pub-card-container").html("");
-    for (var pubId = 0; pubId < allPublications.length; pubId++) {
-        var pub = $(allPublications[pubId]);
-        if (pub.data("selected") == true) {
-            $("#pub-card-container").append(pub);
-        }
-    }
-    playAllVideos();
-}
-
-function publicationByDate() {
-    var a = $("#publication-by-date");
-    if (a.hasClass("activated")) {
-        return;
-    }
-
-    $("#pub-container .subtitle a").removeClass("activated");
-    $("#pub-container .subtitle-aux a").removeClass("activated");
-    a.addClass("activated");
-
-    $("#pub-card-container").html("");
-    for (var pubId = 0; pubId < allPublications.length; pubId++) {
-        if (pubId == 0 || $(allPublications[pubId - 1]).data("year") != $(allPublications[pubId]).data("year")) {
-            var year = $(allPublications[pubId]).data("year");
-            $("#pub-card-container").append($("<h5 id='year-" + year.toString() + "'>" + year.toString() + "</h5>"));
-        }
-        $("#pub-card-container").append(allPublications[pubId]);
-    }
-    playAllVideos();
-}
-
-function publicationByTopicInner() {
-    var a = $("#publication-by-topic");
-    if (a.hasClass("activated")) {
-        return;
-    }
-    $("#pub-container .subtitle a").removeClass("activated");
-    a.addClass("activated");
-
-    $("#pub-card-container").html("");
-    for (var topicId in allTopics) {
-        var topic = allTopics[topicId].name;
-        var topicTitle = allTopics[topicId].title;
-        $("#pub-card-container").append($("<h5 id='topic-" + topic + "'>" + topicTitle + "</h5>"));
-        for (var pubId = 0; pubId < allPublications.length; pubId++) {
-            var pub = $(allPublications[pubId]);
-            if (pub.data("topic").indexOf(topic) != -1) {
-                $("#pub-card-container").append(pub);
-            }
-        }
-    }
-}
-
-function publicationByTopicSpecificInner(a) {
-    if ($(a).hasClass("activated")) {
-        return false;
-    }
-
-    $("#pub-container .subtitle-aux a").removeClass("activated");
-    $(a).addClass("activated");
-}
-
-function publicationByTopic() {
-    publicationByTopicInner();
-    publicationByTopicSpecificInner($("#pub-container .subtitle-aux a:first"));
-    playAllVideos();
-    return true;
-}
-
-function publicationByTopicSpecific(a) {
-    publicationByTopicInner();
-    publicationByTopicSpecificInner(a);
-
-    var hash = a.hash;
-    $(hash).prop("id", hash.substr(1) + "-noscroll");
-    window.location.hash = hash;
-    $(hash + "-noscroll").prop("id", hash.substr(1));
-
-    if (!$(hash).isInViewport()) {
-        $("html, body").animate({
-            scrollTop: $(hash).offset().top
-        }, 1000);
-    }
-
-    playAllVideos();
-    return false;
-}
-
-function toggleNews() {
-    $("#news-more").slideToggle();
-    var e = $("#news-more-button");
-    if (e.data("expanded")) {
-        e.html("Click to hide details ...");
-        e.data("expanded", false);
-    } else {
-        e.html("Click to show more details ...");
-        e.data("expanded", true);
-    }
-}
-
-$(function() {
-    allPublications = $("#pub-card-container .pub-card");
-    var allTopicsLink = $("#pub-container .subtitle-aux a");
-    allTopics = [];
-    for (var topicId = 0; topicId < allTopicsLink.length; topicId++) {
-        allTopics.push({name: $(allTopicsLink[topicId]).data("topic"), title: $(allTopicsLink[topicId]).html()});
-    }
-
-    $("#publication-by-selected").click();
-    $("#pub-card-container").removeClass("hide");
-});
-</script>
+</footer>
+<dialog id="viewer" aria-label="Media viewer">
+    <button id="dismiss" aria-label="Close"><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="media"></div>
+    <button id="previous" aria-label="Previous photo"><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <button id="next" aria-label="Next photo"><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</dialog>
 </body>
 </html>
