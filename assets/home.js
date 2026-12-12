@@ -8,7 +8,7 @@
     const theme = find('#theme');
     const quiet = matchMedia('(prefers-reduced-motion: reduce)');
     const viewer = find('#viewer');
-    const floe = find('.floe');
+    const seal = find('.seal');
     const older = find('#older');
 
     function save(key, value) {
@@ -25,10 +25,10 @@
         const still = root.hasAttribute('data-still');
         label(theme, night ? 'Switch to daylight' : 'Switch to night');
         label(motion, still ? 'Play animation' : 'Pause animation');
-        find('meta[name="theme-color"]').content = night ? '#0c1d2d' : '#eff9ff';
+        find('meta[name="theme-color"]').content = night ? '#0b101a' : '#ffffff';
         if (still) {
             all('article video').forEach(stopPreview);
-            floe.getAnimations({subtree: true}).forEach(anim => {
+            seal.getAnimations({subtree: true}).forEach(anim => {
                 if (!(anim instanceof CSSAnimation)) anim.finish();
             });
         }
@@ -114,21 +114,21 @@
         }, 1800);
     });
 
-    floe.addEventListener('click', () => {
-        if (floe.querySelector('.heart')) return;
+    seal.addEventListener('click', () => {
+        if (seal.querySelector('.heart')) return;
         const still = root.hasAttribute('data-still');
         const heart = document.createElement('span');
         heart.className = 'heart';
         heart.setAttribute('aria-hidden', 'true');
-        heart.textContent = '♥';
-        floe.append(heart);
+        heart.textContent = '<3';
+        seal.append(heart);
         if (still) {
             setTimeout(() => heart.remove(), 950);
             return;
         }
-        find('.floe img').animate([
+        find('#seal').animate([
             {transform: 'translateY(0)'},
-            {transform: 'translateY(-6%) rotate(-4deg)', offset: .36},
+            {transform: 'translateY(-4%) rotate(4deg)', offset: .36},
             {transform: 'translateY(1%) rotate(1deg)', offset: .8},
             {transform: 'translateY(0)'}
         ], {duration: 700, easing: 'ease-in-out'});

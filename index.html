@@ -20,10 +20,10 @@
     <meta name="twitter:title" content="Lulin Liu | Personal Website">
     <meta name="twitter:description" content="Official homepage of Lulin Liu, featuring research, publications, highlights, and contact information.">
     <meta name="twitter:image" content="https://lulinliu.github.io/imgs/avatar.png">
-    <meta name="theme-color" content="#eff9ff">
-    <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/svg+xml" href="assets/terminal.svg">
     <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/ocean.webp" as="image">
+    <link rel="preload" href="assets/fonts/mono.woff2" as="font" type="font/woff2" crossorigin>
     <script>
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.dataset.still = '';
         try {
@@ -32,15 +32,15 @@
             if (motion) document.documentElement.toggleAttribute('data-still', motion === 'off');
         } catch {}
     </script>
-    <link rel="stylesheet" href="assets/home.css">
+    <link rel="stylesheet" href="assets/home.css?v=ascii">
     <noscript>
         <style>
             .tools, #older, .filters, #copy {display: none}
-            .floe, .glint, .floe img {animation: none; pointer-events: none}
+            .seal {display: none}
         </style>
     </noscript>
-    <script defer src="assets/home.js"></script>
-    <script defer src="assets/swimmers.js"></script>
+    <script defer src="assets/home.js?v=ascii"></script>
+    <script defer src="assets/swimmers.js?v=ascii"></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -105,16 +105,12 @@
     <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
     <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 3h12v5c0 10-12 10-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 4v5m-4 0h8" fill="#ffce5f" stroke="#be730a"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9 3Q8 12 1 13q7 1 8 9 1-8 8-9Q10 12 9 3Z" fill="#ffce5f" stroke="#da912c"/><path d="M18 1v7m-3.5-3.5h7M20 16v5m-2.5-2.5h5"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 1-5-3-9-1ZM12 6v15" fill="#a9e0ff"/><path d="M6 9q1.5-.2 3 .5m-3 3q1.5-.2 3 .5m6-3.5q1.5-.7 3-.5m-3 4q1.5-.7 3-.5"/></symbol>
-    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4q2 0 2 2v10q0 2-2 2H3q-2 0-2-2V8q0-2 2-2Z" fill="#a9e0ff"/><circle cx="12" cy="13" r="4" fill="white"/></symbol>
-    <symbol id="i-badge" viewBox="0 0 24 24"><path d="m8 13-2 9 6-3 6 3-2-9"/><circle cx="12" cy="9" r="7" fill="#a9e0ff"/><path d="m9 9 2 2 4-4"/></symbol>
 </svg>
 <a href="#publications" class="skip">Skip to publications</a>
 <canvas id="swimmers" aria-hidden="true"></canvas>
 <header>
     <div class="wrap bar">
-        <a class="brand" href="#about"><img src="assets/mark.svg" width="48" height="44" alt="">Lulin Liu</a>
+        <a class="brand" href="#about"><img src="assets/terminal.svg" width="31" height="31" alt="">lulinliu</a>
         <nav id="nav" aria-label="Main">
             <a href="#about" aria-current="location">About</a>
             <a href="#highlights">Highlights</a>
@@ -129,7 +125,7 @@
     </div>
 </header>
 <main>
-    <div class="sky">
+    <div class="hero">
         <div class="wrap intro">
             <div class="bio">
                 <div class="identity">
@@ -137,9 +133,7 @@
                         <img src="assets/portrait.webp" width="130" height="130" alt="Lulin Liu at the beach">
                     </a>
                     <div>
-                        <h1>Lulin Liu<svg class="splash" aria-hidden="true" viewBox="0 0 60 54" fill="#2da7e3">
-                            <path d="M8 27Q6 0 15 2T8 27M17 34Q37 3 44 12T17 34M23 43Q56 31 54 42T23 43"/>
-                        </svg></h1>
+                        <h1>Lulin Liu<span class="cursor" aria-hidden="true">_</span></h1>
                         <div class="email">
                             <a href="mailto:liu02721@umn.edu"><svg class="icon mail" aria-hidden="true"><use href="#i-mail"/></svg>liu02721@umn.edu</a>
                             <button id="copy" aria-label="Copy email address" title="Copy email address"><svg class="icon copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon check" aria-hidden="true"><use href="#i-check"/></svg></button>
@@ -156,48 +150,43 @@
                     <a href="Lulin_Liu_CV.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon doc" aria-hidden="true"><use href="#i-doc"/></svg>CV<svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a>
                 </div>
             </div>
-            <button class="floe" aria-label="Say hello to the seal">
-                <img src="assets/seal.webp" fetchpriority="high" width="990" height="660" alt="A white seal with a golden starfish on its head, floating on sea ice">
-                <span class="glint g1"></span><span class="glint g2"></span><span class="glint g3"></span>
+            <button class="seal" aria-label="Say hello to the ASCII seal">
+                <canvas id="seal" width="800" height="528" aria-hidden="true"></canvas>
             </button>
         </div>
-        <svg class="surf" viewBox="0 0 1440 66" preserveAspectRatio="none" aria-hidden="true">
-            <path opacity=".5" d="M0 14Q260 68 521 28T1004 29T1440 6V66H0Z"/>
-            <path d="M0 29C184 63 386 59 627 30C887 -4 1106 76 1440 22V66H0Z"/>
-        </svg>
     </div>
     <div class="content wrap">
         <section id="highlights">
             <div class="section-head">
-                <h2><svg class="icon spark" aria-hidden="true"><use href="#i-spark"/></svg>Highlights</h2>
+                <h2><span aria-hidden="true">#</span>Highlights</h2>
                 <button id="older" aria-expanded="true" aria-controls="updates">Show less <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
             <ol id="updates">
                 <li>
-                    <time datetime="2026-11">Nov 2026</time>
+                    <time datetime="2026-11">2026.11</time>
                     <div><a href="#openlongtail">OpenLongTail</a> won the <strong class="prize"><svg class="icon trophy" aria-hidden="true"><use href="#i-trophy"/></svg> Best Paper Award</strong> at the CoRL 2026 Workshop on Grounded 4D Multimodal World Models for Autonomous Driving Decision Making!</div>
                 </li>
                 <li>
-                    <time datetime="2026-09">Sep 2026</time>
+                    <time datetime="2026-09">2026.09</time>
                     <div><a href="#darkvggt">DarkVGGT</a> and <a href="#anadiffusion">AnaDiffusion</a> were accepted to <strong>NeurIPS 2026</strong>!</div>
                 </li>
                 <li>
-                    <time datetime="2026-06">Jun 2026</time>
+                    <time datetime="2026-06">2026.06</time>
                     <div>Two papers accepted to <strong>ECCV 2026</strong> (one <a href="#crashtwin">Oral</a>) and one to <strong>IROS 2026</strong>!</div>
                 </li>
                 <li>
-                    <time datetime="2026-02">Feb 2026</time>
+                    <time datetime="2026-02">2026.02</time>
                     <div><a href="#egotl">EgoTL</a> was accepted to <strong>CVPR 2026</strong> as a Findings paper. See you in Denver, though sadly not for skiing this time!</div>
                 </li>
                 <li>
-                    <time datetime="2025-08">Aug 2025</time>
+                    <time datetime="2025-08">2025.08</time>
                     <div>I served as a teaching assistant for CSCI 4541, Natural Language Processing, at the University of Minnesota.</div>
                 </li>
             </ol>
         </section>
         <section id="publications">
             <div class="section-head">
-                <h2><svg class="icon book" aria-hidden="true"><use href="#i-book"/></svg>Publications</h2>
+                <h2><span aria-hidden="true">#</span>Publications</h2>
                 <div class="filters" role="group" aria-label="Filter publications by topic">
                     <button data-filter="all" aria-pressed="true">All</button>
                     <button data-filter="world-models" aria-pressed="false">World Models</button>
@@ -346,12 +335,12 @@
             </div>
         </section>
         <section id="service">
-            <h2><svg class="icon badge" aria-hidden="true"><use href="#i-badge"/></svg>Service</h2>
+            <h2><span aria-hidden="true">#</span>Service</h2>
             <p>Reviewer for <strong>IROS 2026</strong></p>
         </section>
         <section id="life">
             <div class="section-head">
-                <h2><svg class="icon cam" aria-hidden="true"><use href="#i-cam"/></svg>Life</h2>
+                <h2><span aria-hidden="true">#</span>Life</h2>
                 <span>Denver, 2025</span>
             </div>
             <div class="photos">
@@ -365,7 +354,7 @@
 </main>
 <footer>
     <div class="wrap">
-        <img src="assets/mark.svg" width="54" height="50" alt="">
+        <img src="assets/terminal.svg" width="34" height="34" alt="">
         <div>
             <strong>Lulin Liu</strong>
             <p>Interested in collaborating or joining Inkmind AI? <a href="mailto:liu02721@umn.edu">Get in touch <svg class="icon out" aria-hidden="true"><use href="#i-out"/></svg></a></p>

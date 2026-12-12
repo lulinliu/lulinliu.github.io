@@ -5,40 +5,41 @@
     font-display: swap;
 }
 @font-face {
-    font-family: Nunito;
-    src: url("fonts/nunito.woff2") format("woff2");
-    font-weight: 200 1000;
+    font-family: "JetBrains Mono";
+    src: url("fonts/mono.woff2") format("woff2");
+    font-weight: 100 800;
     font-display: swap;
 }
 
 :root {
-    --ink: #112e4b;
-    --text: #2b4056;
-    --muted: #516b83;
-    --blue: #076eac;
-    --sea: #168bca;
-    --pale: #e7f6ff;
-    --line: #dcecf5;
+    --ink: #10151d;
+    --text: #323c4a;
+    --muted: #586477;
+    --blue: #1359c1;
+    --sea: #2168f2;
+    --pale: #edf4ff;
+    --line: #dee5ef;
     --paper: #fff;
-    --glass: #ffffffdb;
-    --gold: #a66003;
-    --head: Nunito, "DM Sans", sans-serif;
-    --bar: 76px;
-    scroll-padding-top: calc(var(--bar) + 14px);
+    --glass: #ffffffea;
+    --gold: #946109;
+    --head: "DM Sans", system-ui, sans-serif;
+    --code: "JetBrains Mono", Menlo, monospace;
+    --bar: 72px;
+    scroll-padding-top: calc(var(--bar) + 6px);
     color-scheme: light;
 }
 :root[data-theme="night"] {
     color-scheme: dark;
-    --ink: #eff8ff;
-    --text: #d1e4f3;
-    --muted: #a5bed2;
-    --blue: #81d5ff;
-    --sea: #6acaff;
-    --pale: #193d5a;
-    --line: #233f56;
-    --paper: #0c1d2d;
-    --glass: #102538e3;
-    --gold: #ffce70;
+    --ink: #f3f6ff;
+    --text: #ced6e2;
+    --muted: #9eacc1;
+    --blue: #7fbcff;
+    --sea: #74baff;
+    --pale: #152740;
+    --line: #253044;
+    --paper: #0b101a;
+    --glass: #0b101ae8;
+    --gold: #ecca7d;
 }
 * {box-sizing: border-box}
 body {
@@ -77,14 +78,14 @@ img, video {display: block; max-width: 100%}
     flex: none;
 }
 [hidden] {display: none !important}
-.wrap {width: min(1080px, 89%); margin-inline: auto}
+.wrap {width: min(1060px, 88%); margin-inline: auto}
 .skip {position: fixed; z-index: 10; top: -80px; left: 20px; padding: 10px; background: var(--paper)}
 .skip:focus {top: 8px}
 #swimmers {position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0}
 main, footer {position: relative}
 
 /* Navigation */
-header {position: sticky; top: 0; z-index: 3; transition: background .2s, box-shadow .2s}
+header {border-bottom: 1px solid var(--line); background: var(--paper); position: sticky; top: 0; z-index: 3; transition: background .2s, box-shadow .2s}
 header.raised, header.expanded {
     background: var(--glass);
     box-shadow: 0 1px 0 #458bbc22, 0 4px 24px #194c7410;
@@ -97,18 +98,18 @@ header.raised, header.expanded {
     align-items: center;
 }
 .bar {height: var(--bar); gap: 32px}
-.brand {margin-right: auto; font: 880 23px/1 var(--head); letter-spacing: -.9px; color: var(--ink); gap: 9px}
+.brand {margin-right: auto; font: 700 19px/1 var(--code); letter-spacing: -.7px; color: var(--ink); gap: 9px}
 .brand:hover, nav a:hover, .contacts a:hover, .top:hover {text-decoration: none}
 nav {gap: clamp(20px, 2.7vw, 39px)}
-nav a {color: var(--ink); font-size: 15px; font-weight: 640; position: relative; padding-block: 9px}
+nav a {color: var(--muted); font: 560 13.5px/1.5 var(--code); position: relative; padding-block: 9px}
 nav a[aria-current], nav a:hover, .tools button:hover {color: var(--blue)}
 nav a[aria-current]::after {
     content: "";
     position: absolute;
-    bottom: 3px;
-    left: 18%;
-    width: 64%;
-    height: 3px;
+    bottom: 1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
     border-radius: 4px;
     background: var(--sea);
 }
@@ -118,38 +119,26 @@ nav a[aria-current]::after {
     width: 38px;
     height: 38px;
     justify-content: center;
-    border-radius: 50%;
-    background: var(--glass);
-    border: 1px solid #78abc838;
+    border-radius: 6px;
+    background: transparent;
 }
+.tools button:hover, .top:hover {background: var(--pale)}
 .tools .icon {width: 20px; height: 20px}
 .tools #motion .icon {width: 17px; height: 17px}
 #menu, #menu[aria-expanded=false] .close, #menu[aria-expanded=true] .menu, [data-theme=night] .moon,
 :root:not([data-theme=night]) .sun, [data-still] .pause, :root:not([data-still]) #motion .play {display: none}
 
-/* Arctic coast */
-.sky {margin-top: calc(-1 * var(--bar)); padding-top: var(--bar); position: relative; isolation: isolate; overflow: clip; background: #f0f9ff}
-.sky::before, .sky::after {content: ""; position: absolute; inset: 0; z-index: -1}
-.sky::before {background: url(ocean.webp) center bottom / 100% 100% no-repeat}
-.sky::after {background: radial-gradient(ellipse 37% 30% at 34% 67%, #ffffffb8, transparent), linear-gradient(#f4fbff6b, transparent 30%)}
-[data-theme=night] .sky {background: #123252}
-[data-theme=night] .sky::before {mix-blend-mode: luminosity; opacity: .48; filter: brightness(.56) contrast(1.3)}
-[data-theme=night] .sky::after {background: linear-gradient(105deg, #091928d9 5%, #0c2132dc 41%, #09244a26 90%)}
-.intro {position: relative; padding-block: 34px 95px}
-.bio {width: 56%; position: relative; z-index: 1; font-size: 17px; line-height: 1.6; letter-spacing: -.14px}
-.identity {display: flex; gap: 25px; align-items: center; margin-bottom: 24px}
-.portrait {
-    width: 126px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    border: 5px solid #fff;
-    box-shadow: 0 6px 19px #0d5b8d22, 0 0 0 1px #549ac529;
-    overflow: hidden;
-}
-.portrait img {width: 100%; height: auto; scale: 1.24; transform-origin: 86% 48%}
-h1 {font: 880 clamp(48px, 5vw, 68px)/1.05 var(--head); letter-spacing: -.047em; position: relative; width: fit-content}
-.splash {position: absolute; width: .58em; left: 101%; top: -.04em}
-.email {margin-top: 5px; gap: 4px; font-size: 16px; position: relative}
+/* A text-only swimmer occupies the space beside the introduction. */
+.hero {overflow: clip}
+.intro {position: relative; padding-block: 56px 50px}
+.bio {width: 54%; position: relative; z-index: 1; font-size: 16.5px; line-height: 1.6; letter-spacing: -.12px}
+.identity {display: flex; gap: 23px; align-items: center; margin-bottom: 24px}
+.portrait {width: 106px; aspect-ratio: 1; border-radius: 14px; overflow: hidden}
+.portrait img {width: 100%; height: auto; scale: 1.31; transform-origin: 86% 50%}
+h1 {font: 740 clamp(48px, 4.5vw, 64px)/1 var(--head); letter-spacing: -.055em; width: fit-content}
+.cursor {font: 600 .89em/.8 var(--code); color: var(--sea); margin-left: .06em; animation: blink 1.5s steps(2, jump-none) infinite}
+@keyframes blink {50% {opacity: .25}}
+.email {margin-top: 8px; gap: 4px; font: 500 14px var(--code); position: relative}
 .email a {gap: 8px; font-weight: 560; color: var(--muted)}
 .email button {width: 30px; height: 30px; color: var(--muted); font-size: 13px}
 .email .mail {width: 18px}
@@ -164,99 +153,98 @@ h1 {font: 880 clamp(48px, 5vw, 68px)/1.05 var(--head); letter-spacing: -.047em; 
 .contacts {margin-top: 24px; gap: 12px}
 .contacts a {
     justify-content: center;
-    border-radius: 24px;
+    border-radius: 7px;
     color: var(--ink);
-    background: var(--glass);
-    box-shadow: 0 2px 8px #075f850c;
-    border: 1px solid #65a2c558;
+    background: var(--paper);
+    border: 1px solid var(--line);
     gap: 8px;
-    font-size: 15px;
-    font-weight: 670;
-    padding: 10px 18px;
-    min-height: 44px;
-    transition: transform .2s, border-color .2s;
+    font: 550 13px var(--code);
+    padding: 10px 15px;
+    min-height: 42px;
+    transition: color .2s, border-color .2s;
 }
-.contacts a:hover {transform: translateY(-2px); border-color: var(--sea); color: var(--blue)}
-.contacts .cap {width: 23px; height: 23px}
-.contacts .out {width: 15px; height: 15px; margin-left: -4px}
-.floe {position: absolute; width: 39%; right: -1.8%; bottom: 15%; border-radius: 48%}
-.floe img {width: 100%; height: auto; animation: drift 6s ease-in-out infinite; filter: drop-shadow(0 10px 5px #10698d20)}
-[data-theme=night] .floe img {filter: brightness(.82) drop-shadow(0 0 23px #9de1ff4d)}
-.heart {position: absolute; left: 42%; top: -7%; color: #fc6c77; font-size: clamp(28px, 3vw, 44px); line-height: 1; text-shadow: 0 1px 3px white}
-.glint {position: absolute; width: 20px; height: 26px; background: white; clip-path: polygon(50% 0, 61% 37%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 37%); animation: glimmer 3.8s ease-in-out infinite}
-.g1 {left: 2%; top: 18%; background: #ffc54b}
-.g2 {left: -1%; top: 29%; scale: .5; animation-delay: -1s}
-.g3 {right: 6%; top: 51%; animation-delay: -2.2s}
-.surf {position: absolute; bottom: -1px; width: 100%; height: 56px; fill: var(--paper); pointer-events: none}
-@keyframes drift {
-    0%, 100% {translate: 0 2px; rotate: -1deg}
-    50% {translate: 0 -8px; rotate: 1deg}
+.contacts a:hover {border-color: var(--sea); color: var(--blue)}
+.contacts .icon {width: 18px; height: 18px}
+.contacts .cap {width: 21px; height: 21px}
+.contacts .out {width: 14px; height: 14px; margin-left: -4px}
+.seal {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52%;
+    right: -5.5%;
+    isolation: isolate;
 }
-@keyframes glimmer {
-    0%, 100% {opacity: .4; transform: scale(.62)}
-    45% {opacity: 1; transform: scale(1.05)}
+.seal::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -8% -9%;
+    background: radial-gradient(circle, var(--sea) 1px, transparent 1.2px) center / 19px 19px;
+    mask-image: radial-gradient(ellipse, black 8%, transparent 71%);
+    opacity: .23;
 }
-[data-still] *, [data-idle] .floe img, [data-idle] .glint {animation-play-state: paused !important}
+#seal {display: block; width: 100%; height: auto}
+.heart {position: absolute; left: 24%; top: 20%; color: #f05677; font: 800 24px var(--code)}
+[data-still] *, [data-idle] .cursor {animation-play-state: paused !important}
 [data-still] * {transition: none !important}
+[data-still] .cursor {animation: none}
 
 /* Highlights and research */
-.content {max-width: 1000px; padding-top: 15px}
-section {padding-block: 40px}
-section:first-child {padding-top: 12px}
-section + section {border-top: 1px solid var(--line)}
-h2 {font: 830 32px/1.2 var(--head); color: var(--ink); letter-spacing: -.035em; gap: 12px}
-h2 .icon {width: 29px; height: 29px; color: var(--blue); stroke-width: 1.6}
+section {padding-block: 35px; border-top: 1px solid var(--line)}
+h2 {font: 720 28px/1.2 var(--head); color: var(--ink); letter-spacing: -.045em; gap: 10px}
+h2 span[aria-hidden] {font: 600 .93em/1 var(--code); color: var(--sea)}
 .section-head {gap: 14px; justify-content: space-between; flex-wrap: wrap}
-#older, .section-head span, .filters {font-size: 14px; color: var(--muted); font-weight: 630}
+#older, .section-head span, .filters {font: 550 13px var(--code); color: var(--muted)}
 #older {gap: 6px; color: var(--blue); padding: 10px 0 10px 10px}
 #older:hover {text-decoration: underline}
 #older[aria-expanded=true] .arrow {transform: rotate(180deg)}
 #updates {list-style: none; padding: 0; margin: 20px 0 0; line-height: 1.55}
 #updates li {display: grid; grid-template-columns: 120px 1fr; position: relative}
 #updates li:not(.last, :last-child) {padding-bottom: 16px}
-#updates time {font-size: 14px; color: var(--muted); font-weight: 640; padding: 2px 0; white-space: nowrap}
+#updates time {font: 530 14px/1.5 var(--code); color: var(--muted); padding: 2px 0; white-space: nowrap}
 #updates li::after, #updates li:not(.last, :last-child)::before {content: ""; position: absolute; top: 8px}
 #updates li::after {
-    left: 90px; width: 8px; height: 8px; border-radius: 100%; background: #6cbfe9;
+    left: 90px; width: 8px; height: 8px; border-radius: 100%; background: var(--line);
     box-shadow: 0 0 0 3px var(--paper);
 }
 #updates li:first-child::after {background: var(--sea); box-shadow: 0 0 0 4px var(--pale)}
-#updates li::before {width: 1.5px; height: 100%; left: 93px; background: #5eb1df66}
+#updates li::before {width: 1.5px; height: 100%; left: 93px; background: var(--line)}
 .prize, .award b, .oral {color: var(--gold)}
 .prize {white-space: nowrap}
 .trophy {width: 1.1em; height: 1.1em; vertical-align: -.17em}
 .note {color: var(--muted); font-size: 13.5px; margin: 10px 0 4px}
 .filters {gap: 5px}
-.filters button {padding: 8px 14px; border-radius: 20px; white-space: nowrap}
+.filters button {padding: 8px 14px; border-radius: 6px; white-space: nowrap}
 .filters button:hover, .filters button[aria-pressed=true] {background: var(--pale); color: var(--blue)}
 article {display: grid; grid-template-columns: 28% 1fr; gap: 28px; padding: 26px 0; align-items: center}
 article + article {border-top: 1px solid var(--line)}
 article:last-child {padding-bottom: 0}
 article:target h3 a {text-decoration: underline; text-decoration-color: var(--sea); text-underline-offset: 4px}
 .preview {position: relative; display: block; overflow: hidden; cursor: zoom-in}
-article .preview {aspect-ratio: 16/9; border-radius: 12px; box-shadow: 0 0 0 1px #738d9e40; background: white}
+article .preview {aspect-ratio: 16/9; border-radius: 7px; box-shadow: 0 0 0 1px #738d9e40; background: white}
 .preview :is(img, video) {height: 100%; width: 100%; object-fit: cover}
 article .preview :is(img,video) {object-fit: contain}
 .preview .icon {position: absolute; right: 10px; bottom: 10px; width: 31px; height: 31px; padding: 8px; border-radius: 50%; color: #fff; background: #0b284bcf}
 .preview:hover .icon {background: #06689c}
 .preview.playing .icon {display: none}
-.venue {font-weight: 730; font-size: 14px; color: var(--blue)}
+.venue {font: 600 13px var(--code); color: var(--blue)}
 h3 {font-size: 20px; line-height: 1.32; letter-spacing: -.035em; margin: 5px 0 8px}
 h3 a {color: inherit; font-weight: 735}
 .authors {color: var(--muted); font-size: 14px; line-height: 1.55}
 .award {display: flex; align-items: baseline; gap: 6px; margin-top: 8px; font-size: 14px}
 .award svg {align-self: flex-start; margin-top: 3px}
-.resources {margin-top: 11px; gap: 20px; font-size: 14px}
+.resources {margin-top: 11px; gap: 20px; font: 500 13px var(--code)}
 .resources a {gap: 5px}
 .resources .icon {width: 16px; height: 16px}
 #service p {margin-top: 16px}
 .photos {display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px}
-.photos a {border-radius: 12px; aspect-ratio: 1.34; background: var(--pale)}
+.photos a {border-radius: 7px; aspect-ratio: 1.34; background: var(--pale)}
 .photos .icon {opacity: 0}
 .photos a:hover .icon, .photos a:focus-visible .icon {opacity: 1}
-footer {background: linear-gradient(transparent, var(--pale)); font-size: 14.5px; color: var(--muted)}
-footer .wrap {max-width: 1000px; padding-block: 38px; gap: 16px}
-footer strong {font: 800 21px var(--head); letter-spacing: -.6px}
+footer {border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted)}
+footer .wrap { padding-block: 38px; gap: 16px}
+footer strong {font: 650 18px var(--code); letter-spacing: -.6px}
 .visitor {margin-left: auto}
 .visitor img {object-fit: contain; opacity: .78}
 .top {display: flex; align-items: center; flex: none; margin-left: 8px}
@@ -276,27 +264,26 @@ dialog button:hover {background: #1279ab}
 
 @media (max-width: 1080px) {
     .wrap {width: 90%}
-    .intro {padding-block: 34px 92px}
-    .bio {font-size: 16px; width: 57.5%}
-    .sky::after {background: linear-gradient(100deg, #f5fbffa6, #fff9 44%, transparent 76%)}
-    .floe {width: 40%; bottom: 18%}
-    .contacts a {padding: 9px 15px; font-size: 14px}
-    .portrait {width: 112px}
+    .intro {padding-block: 40px}
+    .bio {font-size: 16px; width: 56%}
+    .seal {width: 49%; right: -5%}
+    .contacts a {padding: 9px 13px}
+    .portrait {width: 98px}
     .identity {gap: 20px}
 }
 @media (max-width: 880px) {
     :root {--bar: 68px}
     .bar {gap: 19px}
     .tools {padding-left: 12px; gap: 4px}
-    .brand {font-size: 21px}
-    .contacts {gap: 8px}
-    .contacts a {padding-inline: 12px; gap: 6px}
-    .bio {width: 60%; font-size: 15.5px}
-    .floe {width: 39%; right: -3%; bottom: 22%}
+    .brand {font-size: 16px}
+    .contacts {gap: 8px; font-size: 12px}
+    .contacts a {padding-inline: 10px; gap: 6px; font-size: 12px}
+    .bio {width: 58%; font-size: 15.5px}
+    .seal {width: 47%}
     .identity {gap: 16px; margin-bottom: 19px}
     .portrait {width: 100px; border-width: 4px}
-    .email {font-size: 15px}
-    .filters button {padding-inline: 10px}
+    .email {font-size: 13px}
+    .filters button {padding-inline: 9px}
     article {gap: 20px}
     .photos {gap: 9px}
     .media img, .media video {max-width: 96vw; max-height: 76dvh}
@@ -307,8 +294,8 @@ dialog button:hover {background: #1279ab}
 @media (max-width: 740px) {
     :root {--bar: 64px}
     .wrap {width: min(89%, 565px)}
-    .brand {font-size: 20px; gap: 6px}
-    .brand img {width: 39px}
+    .brand {font-size: 17px; gap: 8px}
+    .brand img {width: 28px}
     #menu {display: flex; background: none; border-color: transparent}
     .tools {padding: 0; gap: 8px}
     .tools::before, nav {display: none}
@@ -325,31 +312,24 @@ dialog button:hover {background: #1279ab}
     }
     .expanded nav a {padding: 12px 6%; width: 100%}
     nav a[aria-current]::after {display: none}
-    .intro {padding-block: 18px 40px}
-    .sky {background: linear-gradient(#e6f6ff, white 56%)}
-    .sky::before {background-size: auto 100%; background-position: 85% bottom; top: auto; height: clamp(315px, 88vw, 420px); mask-image: linear-gradient(transparent 1%, #000 50%)}
-    .sky::after {background: none}
-    [data-theme=night] .sky::after {background: linear-gradient(#0b1b2d 5%, #0c2034b8 60%, transparent)}
-    .bio {width: 100%; font-size: 15.5px; line-height: 1.48}
-    .floe {position: relative; display: block; inset: auto; margin: 22px auto 0; width: min(69%, 288px)}
-    .surf {height: 32px}
+    .intro {padding-block: 30px 10px}
+    .bio {width: 100%; font-size: 15.5px; line-height: 1.52}
+    .seal {position: relative; display: block; inset: auto; transform: none; margin: 3px auto 0; width: min(96%, 370px)}
     .portrait {width: clamp(86px, 23vw, 108px)}
     h1 {font-size: clamp(40px, 11vw, 52px)}
-    .email {font-size: 14px; gap: 0; margin-top: 3px}
+    .email {font-size: 12px; gap: 0; margin-top: 3px}
     .email a {gap: 5px}
     .email .mail {width: 16px}
     .contacts {margin-top: 20px}
     .contacts a {padding-inline: 13px; min-height: 41px}
-    .content {padding-top: 10px}
     section {padding-block: 28px}
     h2 {font-size: 27px; gap: 9px}
-    h2 .icon {width: 25px; height: 25px}
     #updates {font-size: 15px; margin-top: 15px}
     #updates li {display: block; padding-left: 21px}
     #updates li::after {left: 1px}
     #updates li::before {left: 4px}
     #updates time {display: block; font-size: 13px; padding: 0; margin-bottom: 3px}
-    .filters {overflow-x: auto; font-size: 13px; gap: 2px}
+    .filters {overflow-x: auto; font-size: 12px; gap: 2px}
     .filters button {padding: 9px 10px}
     .note {font-size: 12px}
     article {grid-template-columns: 1fr; gap: 15px; padding-block: 24px}
@@ -364,22 +344,22 @@ dialog button:hover {background: #1279ab}
 }
 @media (max-width: 440px) {
     .contacts {gap: 6px; justify-content: space-between}
-    .contacts a {padding-inline: 10px; font-size: 13px; gap: 5px; flex: 1 0 auto}
+    .contacts a {padding-inline: 9px; font-size: 12px; gap: 5px; flex: 1 0 auto}
     .contacts .cap {width: 20px; height: 20px}
     .contacts .out {width: 13px; margin-left: -2px}
     .filters {justify-content: space-between; width: 100%}
     .filters button {padding-inline: 7px}
-    #older {font-size: 13px}
+    #older {font-size: 12px; padding-inline: 0}
 }
 @media (max-width: 480px) and (max-height: 725px) {
     :root {--bar: 56px}
-    .intro {padding-block: 10px 32px}
+    .intro {padding-block: 18px 0}
     .bio {font-size: 15px; line-height: 1.42}
     .bio p + p {margin-top: .6em}
     .identity {margin-bottom: 12px}
     .portrait {width: 80px}
     .contacts {margin-top: 14px}
-    .floe {margin-top: 17px; width: 60%}
+    .seal {width: 82%}
 }
 @media (max-width: 370px) {
     .wrap {width: 91%}
@@ -387,22 +367,24 @@ dialog button:hover {background: #1279ab}
     .tools {gap: 2px}
     .identity {gap: 10px}
     .portrait {width: 76px}
-    .email {font-size: 13px}
-    .contacts a {padding-inline: 6px}
+    .email {font-size: 11px}
+    .contacts a {padding-inline: 5px; font-size: 11px}
     .contacts .out {display: none}
-    .filters button {padding-inline: 5px; font-size: 12px}
+    h2 {font-size: 24px}
+    #older {font-size: 11px}
+    .filters button {padding-inline: 4px; font-size: 11px}
     .resources {gap: 14px}
 }
 @media (prefers-reduced-motion: no-preference) {
     :root:not([data-still]) {scroll-behavior: smooth}
 }
 @media print, (forced-colors: active) {
-    #swimmers, .sky::before, .sky::after, .surf, .glint {display: none}
+    #swimmers, .seal {display: none}
 }
 @media print {
-    header, footer, .floe, #copy, .filters, #older, .preview .icon {display: none}
+    header, footer, .seal, #copy, .filters, #older, .preview .icon {display: none}
     .wrap, .bio {width: 100%}
-    .sky {background: transparent}
+    .hero {background: transparent}
     section, .intro {padding: 10px 0}
     article, #updates li {break-inside: avoid}
     article {grid-template-columns: 27% 1fr}
